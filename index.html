@@ -1,0 +1,623 @@
+<!DOCTYPE html>
+<html lang="de-CH">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Kaufen vs. Mieten — Schweizer Wohneigentum</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+  :root{
+    --ink:#1A1B1E; --sub:#6B7280; --line:#E3E4E8; --paper:#FFFFFF; --bg:#F6F6F4;
+    --buy:#0E7C66; --buySoft:#E3F2EE; --rent:#B45309; --rentSoft:#FBEFDD; --warn:#B91C1C;
+  }
+  *{ box-sizing:border-box; -webkit-font-smoothing:antialiased; }
+  body{ margin:0; background:var(--bg); color:var(--ink);
+    font-family:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif; padding:24px 16px 60px; }
+  .wrap{ max-width:980px; margin:0 auto; }
+  .mono{ font-family:ui-monospace,'SFMono-Regular',Menlo,monospace; font-variant-numeric:tabular-nums; }
+  h1{ margin:6px 0 8px; font-size:34px; font-weight:700; letter-spacing:-.025em; line-height:1.05; }
+  .kicker{ font-size:12px; font-weight:600; color:var(--sub); letter-spacing:.08em; text-transform:uppercase; }
+  .lede{ margin:0; font-size:14.5px; color:var(--sub); max-width:640px; line-height:1.5; }
+
+  .hero{ display:grid; grid-template-columns:1fr 1fr 1fr; gap:12px; margin:22px 0 16px; }
+  .card{ background:var(--paper); border:1px solid var(--line); border-radius:14px; padding:18px; }
+  .resCard .lbl{ display:flex; align-items:center; gap:7px; margin-bottom:6px; font-size:12px; font-weight:600; }
+  .dot{ width:8px; height:8px; border-radius:2px; display:inline-block; }
+  .resCard .big{ font-size:27px; font-weight:700; letter-spacing:-.02em; }
+  .resCard .sub{ font-size:11.5px; color:var(--sub); margin-top:3px; line-height:1.4; }
+  .verdict{ border-radius:14px; padding:18px; color:#fff; display:flex; flex-direction:column; justify-content:center; }
+  .verdict .v1{ font-size:12px; opacity:.85; font-weight:600; }
+  .verdict .v2{ font-size:26px; font-weight:700; margin:2px 0; letter-spacing:-.02em; }
+  .verdict .v3{ font-size:11.5px; opacity:.85; }
+
+  .strip{ background:var(--paper); border:1px solid var(--line); border-radius:14px; padding:14px 18px;
+    margin-bottom:16px; display:flex; flex-wrap:wrap; gap:20px; align-items:center; }
+  .strip .t1{ font-size:11px; color:var(--sub); font-weight:600; }
+  .strip .t2{ font-size:22px; font-weight:700; }
+  .strip .t2s{ font-size:18px; font-weight:700; }
+  .strip .t3{ font-size:11px; color:var(--sub); }
+  .vsep{ width:1px; height:40px; background:var(--line); }
+  .badges{ margin-left:auto; display:flex; gap:8px; flex-wrap:wrap; }
+  .badge{ font-size:11px; font-weight:600; padding:5px 9px; border-radius:999px; white-space:nowrap; border:1px solid; }
+  .badge.ok{ background:var(--buySoft); color:var(--buy); border-color:#0E7C6633; }
+  .badge.no{ background:#FDE7E7; color:var(--warn); border-color:#B91C1C33; }
+
+  section.box{ background:var(--paper); border:1px solid var(--line); border-radius:14px; padding:20px; margin-bottom:16px; }
+  .secHead{ display:flex; align-items:center; gap:9px; margin-bottom:16px; }
+  .secHead h3{ margin:0; font-size:14px; font-weight:700; letter-spacing:-.01em; }
+  .secHead .sq{ width:9px; height:9px; border-radius:2px; }
+  .secHead .ki{ margin-left:auto; font-size:11px; color:var(--sub); }
+  .grid{ display:grid; grid-template-columns:repeat(auto-fit,minmax(190px,1fr)); gap:0 18px; }
+
+  label.fld{ display:block; margin-bottom:14px; }
+  label.fld .l{ display:block; font-size:12.5px; color:var(--ink); font-weight:600; margin-bottom:5px; letter-spacing:-.01em; }
+  .inwrap{ position:relative; display:block; }
+  label.fld input[type=number]{ width:100%; padding:9px 46px 9px 11px; border:1px solid var(--line);
+    border-radius:8px; font-size:15px; color:var(--ink); background:var(--paper); outline:none;
+    font-family:ui-monospace,'SFMono-Regular',Menlo,monospace; font-variant-numeric:tabular-nums; }
+  label.fld input[type=number]:focus{ border-color:var(--ink); }
+  .suf{ position:absolute; right:11px; top:50%; transform:translateY(-50%); font-size:13px; color:var(--sub); pointer-events:none; }
+  .hint{ display:block; font-size:11px; color:var(--sub); margin-top:4px; line-height:1.4; }
+  label.tog{ display:flex; align-items:flex-start; gap:10px; margin-bottom:14px; cursor:pointer; grid-column:1 / -1; }
+  label.tog input{ margin-top:2px; width:16px; height:16px; accent-color:var(--buy); }
+  label.tog .tl{ font-size:12.5px; font-weight:600; }
+
+  .chartBox{ background:var(--paper); border:1px solid var(--line); border-radius:14px; padding:18px 16px 12px; margin-bottom:16px; }
+  .chartHead{ display:flex; align-items:baseline; gap:10px; margin-bottom:6px; padding-left:4px; }
+  .chartHead h3{ margin:0; font-size:14px; font-weight:700; }
+  .chartHead .cs{ font-size:11.5px; color:var(--sub); }
+  .legend{ margin-left:auto; display:flex; gap:14px; font-size:12px; }
+  .legend span{ display:flex; align-items:center; gap:6px; }
+  #chartWrap{ position:relative; width:100%; }
+  #tip{ position:absolute; pointer-events:none; background:var(--paper); border:1px solid var(--line);
+    border-radius:10px; padding:8px 10px; font-size:12px; box-shadow:0 4px 14px rgba(0,0,0,.08); display:none; z-index:5; }
+  #tip .ty{ font-weight:700; margin-bottom:4px; }
+  #tip .tr{ display:flex; align-items:center; gap:6px; }
+
+  .note{ background:#FFF8E6; border:1px solid #F2DFA0; border-radius:12px; padding:12px 16px; margin-bottom:16px;
+    font-size:12.5px; color:#7A5B00; line-height:1.5; }
+  .toolbar{ display:flex; gap:10px; flex-wrap:wrap; margin-bottom:16px; }
+  .btn{ background:var(--paper); border:1px solid var(--line); border-radius:9px; padding:9px 14px;
+    font-size:13px; font-weight:600; color:var(--ink); cursor:pointer; font-family:inherit; }
+  .btn:hover{ border-color:var(--ink); }
+  .btn.primary{ background:var(--buy); border-color:var(--buy); color:#fff; }
+  .btn.primary:hover{ background:#0c6c59; border-color:#0c6c59; }
+  .linkbtn{ background:none; border:none; font-size:13.5px; font-weight:600; color:var(--ink); cursor:pointer; padding:0; font-family:inherit; }
+
+  table{ width:100%; border-collapse:collapse; font-size:12px; }
+  th,td{ padding:6px 8px; }
+  thead tr{ color:var(--sub); border-bottom:1.5px solid var(--line); }
+  th{ font-weight:600; white-space:nowrap; }
+  tbody tr{ border-bottom:1px solid var(--line); }
+  .tableScroll{ overflow-x:auto; margin-top:14px; }
+  .method p{ margin:0 0 10px; }
+  .disc{ font-size:11.5px; color:var(--sub); line-height:1.5; text-align:center; max-width:720px; margin:0 auto; }
+
+  @media (max-width:760px){ .hero{ grid-template-columns:1fr; } h1{ font-size:28px; } }
+  @media print{ body{ background:#fff; } .toolbar,.note{ display:none; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="kicker">Schweizer Wohneigentum · 2-Hypotheken-Modell</div>
+    <h1>Kaufen <span style="color:var(--sub);font-weight:400">vs.</span> Mieten</h1>
+    <p class="lede" id="lede"></p>
+  </header>
+
+  <div class="hero">
+    <div class="card resCard">
+      <div class="lbl" style="color:var(--buy)"><span class="dot" style="background:var(--buy)"></span>Nettovermögen Kaufen</div>
+      <div class="big mono" id="nwKauf">—</div>
+      <div class="sub" id="nwKaufSub"></div>
+    </div>
+    <div class="card resCard">
+      <div class="lbl" style="color:var(--rent)"><span class="dot" style="background:var(--rent)"></span>Nettovermögen Mieten</div>
+      <div class="big mono" id="nwMiete">—</div>
+      <div class="sub">Angelegtes Kapital inkl. Rendite</div>
+    </div>
+    <div class="verdict" id="verdict">
+      <div class="v1" id="vTitle"></div>
+      <div class="v2 mono" id="vDiff"></div>
+      <div class="v3" id="vBreak"></div>
+    </div>
+  </div>
+
+  <div class="strip">
+    <div>
+      <div class="t1">Tragbarkeit (kalk. 5%)</div>
+      <div class="t2 mono" id="tragWert">—</div>
+      <div class="t3">Richtwert ≤ 33% des Bruttoeinkommens</div>
+    </div>
+    <div class="vsep"></div>
+    <div>
+      <div class="t1">Kalk. Wohnkosten / Jahr</div>
+      <div class="t2s mono" id="kalkKosten">—</div>
+      <div class="t3">5% Zins + 1% Unterhalt + Amortisation</div>
+    </div>
+    <div class="vsep"></div>
+    <div>
+      <div class="t1">Bruttoeinkommen (2 Pers.)</div>
+      <div class="t2s mono" id="brutto">—</div>
+    </div>
+    <div class="badges" id="badges"></div>
+  </div>
+
+  <div class="chartBox">
+    <div class="chartHead">
+      <h3>Vermögensentwicklung</h3>
+      <span class="cs">Nettovermögen pro Jahr</span>
+      <div class="legend">
+        <span><span class="dot" style="background:var(--buy)"></span>Kaufen</span>
+        <span><span class="dot" style="background:var(--rent)"></span>Mieten</span>
+      </div>
+    </div>
+    <div id="chartWrap">
+      <svg id="chart" viewBox="0 0 720 320" width="100%" preserveAspectRatio="xMidYMid meet" style="display:block"></svg>
+      <div id="tip"></div>
+    </div>
+  </div>
+
+  <div class="note" id="systemNote" style="display:none">
+    <strong>Systemwechsel ab 2029 berücksichtigt:</strong> Ab dem Steuerjahr 2029 entfällt der Eigenmietwert; gleichzeitig
+    fallen Schuldzins- und Unterhaltsabzug für selbstgenutztes Eigentum grundsätzlich weg. Der Rechner schaltet dies ab 2029
+    automatisch um. Optional kannst du den befristeten Ersterwerber-Schuldzinsabzug aktivieren.
+  </div>
+
+  <div id="inputs"></div>
+
+  <section class="box">
+    <button class="linkbtn" id="tblBtn">▸ Jahr-für-Jahr-Detail anzeigen</button>
+    <div id="tblArea" style="display:none"></div>
+  </section>
+
+  <section class="box method">
+    <button class="linkbtn" id="mBtn">▸ Wie wird gerechnet? (Methodik & Annahmen)</button>
+    <div id="mArea" style="display:none; font-size:13px; color:#3a3b40; line-height:1.65; margin-top:12px">
+      <p><strong>Fairer Vergleich.</strong> Beide Haushalte starten mit identischem Kapital (Eigenkapital + Kaufnebenkosten). Der Käufer bindet es in Immobilie und Gebühren, der Mieter legt es an. In jedem Jahr legt der günstiger wohnende Haushalt die Kostendifferenz zur Anlagerendite an. Verglichen wird am Ende das Nettovermögen.</p>
+      <p><strong>Kaufen – Nettovermögen</strong> = Immobilienwert (mit Wertsteigerung) − Restschuld beider Hypotheken − allfällige Verkaufskosten + angelegte Differenzen.</p>
+      <p><strong>Mieten – Nettovermögen</strong> = Startkapital + angelegte Differenzen, je zur Anlagerendite verzinst.</p>
+      <p><strong>Hypotheken.</strong> Hyp 1 (Default 13% des Preises) wird linear über die Tilgungsdauer amortisiert; die Zinslast sinkt entsprechend. Hyp 2 (67%) bleibt stehen. Beide Zinssätze sind frei eintragbar.</p>
+      <p><strong>Steuern bis 2028.</strong> Eigenmietwert wird als Einkommen besteuert; Schuldzinsen und Unterhaltspauschale sind abziehbar. Steuereffekt = Grenzsteuersatz × (Eigenmietwert − Schuldzinsen − Unterhaltspauschale). Negativ = Steuerersparnis.</p>
+      <p><strong>Steuern ab 2029.</strong> Kein Eigenmietwert mehr, dafür entfallen Schuldzins- und Unterhaltsabzug für Selbstnutzer. Optional: befristeter, degressiver Ersterwerber-Schuldzinsabzug.</p>
+      <p style="margin-bottom:0"><strong>Tragbarkeit.</strong> Kalkulatorisch mit 5% auf die gesamte Hypothek, 1% Unterhalt und der Amortisation; tragbar gilt als ≤ 33% des Bruttoeinkommens beider Personen.</p>
+    </div>
+  </section>
+
+  <div class="toolbar">
+    <button class="btn primary" id="shareBtn">Teilen-Link kopieren</button>
+    <button class="btn" id="printBtn">Als PDF drucken</button>
+    <button class="btn" id="resetBtn">Werte zurücksetzen</button>
+  </div>
+
+  <p class="disc">
+    Vereinfachtes Modell zu Informationszwecken — keine Steuer- oder Anlageberatung. Steuern sind progressiv und kantonal
+    sehr unterschiedlich; der Grenzsteuersatz ist eine Näherung. Hypothekarzinsen Mitte 2026 als Orientierung:
+    10-J-Festhypothek rund 1.5–1.9%, SARON tiefer. Für eine verbindliche Beurteilung eine Fachperson beiziehen.
+  </p>
+</div>
+
+<script>
+"use strict";
+const C = { ink:"#1A1B1E", sub:"#6B7280", line:"#E3E4E8", paper:"#FFFFFF",
+  buy:"#0E7C66", buySoft:"#E3F2EE", rent:"#B45309", rentSoft:"#FBEFDD", warn:"#B91C1C", ok:"#0E7C66" };
+
+const DEFAULTS = {
+  kaufpreis:1200000, ekProz:20, hyp1Anteil:13, hyp2Anteil:67, hyp1Rate:1.5, hyp2Rate:1.5,
+  tilgungJahre:15, knkProz:1.5, unterhaltProz:1.0, nebenETMonat:250, liegProz:0, wertProz:1.0,
+  verkaufProz:0, grenzsteuer:30, emwProz:2.8, pauschaleProz:20, startjahr:2026,
+  ersterwerber:false, ersterwerberCap:10000, nettoMiete:2800, nebenMiete:250, mietsteig:1.0,
+  rendite:3.0, horizont:15, eink1:90000, eink2:70000
+};
+let state = Object.assign({}, DEFAULTS);
+
+// ---------- Formatter ----------
+const fmtCHF = new Intl.NumberFormat("de-CH",{style:"currency",currency:"CHF",maximumFractionDigits:0});
+const fmtN   = new Intl.NumberFormat("de-CH",{maximumFractionDigits:0});
+const chf  = n => isFinite(n) ? fmtCHF.format(Math.round(n)) : "—";
+const chf2 = n => isFinite(n) ? fmtN.format(Math.round(n)) : "—";
+const pct  = n => n.toLocaleString("de-CH",{maximumFractionDigits:1}) + "%";
+
+// ---------- Berechnung ----------
+function compute(s){
+  const p = +s.kaufpreis||0;
+  const ek = p*(+s.ekProz||0)/100;
+  const hyp1_0 = p*(+s.hyp1Anteil||0)/100;
+  const hyp2_0 = p*(+s.hyp2Anteil||0)/100;
+  const knk = p*(+s.knkProz||0)/100;
+  const C0 = ek + knk;
+  const tj = Math.max(1, +s.tilgungJahre||1);
+  const amortJ = hyp1_0 / tj;
+  const N = Math.max(1, Math.round(+s.horizont||1));
+  const rr = (+s.rendite||0)/100;
+  const w  = (+s.wertProz||0)/100;
+  const gs = (+s.grenzsteuer||0)/100;
+
+  let portB=0, portR=C0, hyp1Saldo=hyp1_0;
+  const rows=[];
+  for(let t=1;t<=N;t++){
+    const jahr = Math.round(+s.startjahr||0)+t-1;
+    const emwWeg = jahr>=2029;
+    const valBegin = p*Math.pow(1+w,t-1);
+    const valEnd   = p*Math.pow(1+w,t);
+    const amort = t<=tj ? amortJ : 0;
+    const zinsen = hyp1Saldo*((+s.hyp1Rate||0)/100) + hyp2_0*((+s.hyp2Rate||0)/100);
+    const unterhalt = valBegin*((+s.unterhaltProz||0)/100);
+    const nebenET = (+s.nebenETMonat||0)*12;
+    const liegSt = valBegin*((+s.liegProz||0)/100);
+
+    const emw = emwWeg ? 0 : valBegin*((+s.emwProz||0)/100);
+    const unterhAbzug = emwWeg ? 0 : emw*((+s.pauschaleProz||0)/100);
+    let zinsAbzug;
+    if(!emwWeg){ zinsAbzug = zinsen; }
+    else if(s.ersterwerber){
+      const cap = (+s.ersterwerberCap||0)*Math.max(0,1-0.1*(t-1));
+      zinsAbzug = Math.min(zinsen, cap);
+    } else { zinsAbzug = 0; }
+    const steuerEffekt = gs*(emw - zinsAbzug - unterhAbzug);
+
+    const outBuy = zinsen + amort + unterhalt + nebenET + liegSt + steuerEffekt;
+    const miete = ((+s.nettoMiete||0)+(+s.nebenMiete||0))*12*Math.pow(1+(+s.mietsteig||0)/100, t-1);
+    const outRent = miete;
+
+    portB *= 1+rr; portR *= 1+rr;
+    const diff = outBuy - outRent;
+    if(diff<0) portB += -diff; else portR += diff;
+
+    hyp1Saldo = Math.max(hyp1Saldo - amort, 0);
+    const restHyp = hyp1Saldo + hyp2_0;
+    const verkaufskosten = t===N ? valEnd*((+s.verkaufProz||0)/100) : 0;
+    const immoVermoegen = valEnd - restHyp - verkaufskosten;
+    const nwKauf = immoVermoegen + portB;
+    const nwMiete = portR;
+
+    rows.push({ jahr,t,emwWeg,zinsen,amort,unterhalt,nebenET,liegSt,emw,steuerEffekt,
+      outBuy,outRent,restHyp,valEnd,immoVermoegen,portB,portR,nwKauf,nwMiete,
+      diffNW: nwKauf-nwMiete });
+  }
+  const last = rows[rows.length-1];
+  const breakEven = rows.find(x=>x.diffNW>=0);
+  const brutto = (+s.eink1||0)+(+s.eink2||0);
+  const totalHyp = hyp1_0+hyp2_0;
+  const kalkKosten = totalHyp*0.05 + p*0.01 + amortJ;
+  const tragbarkeit = brutto>0 ? kalkKosten/brutto : Infinity;
+  const ekOk = (+s.ekProz||0) >= 20;
+  const sumAnteile = (+s.ekProz||0)+(+s.hyp1Anteil||0)+(+s.hyp2Anteil||0);
+  const anteileOk = Math.abs(sumAnteile-100) < 0.01;
+  const belehnung = (+s.hyp1Anteil||0)+(+s.hyp2Anteil||0);
+
+  return { rows,last,breakEven,ek,hyp1_0,hyp2_0,knk,C0,amortJ,brutto,kalkKosten,
+    tragbarkeit,ekOk,anteileOk,belehnung,totalHyp,sumAnteile };
+}
+
+// ---------- Eingabefelder ----------
+const SECTIONS = [
+  { title:"Objekt & Finanzierung", accent:C.buy, kicker:"20% EK · Hyp 1 (13%) · Hyp 2 (67%)", fields:[
+    { key:"kaufpreis", label:"Kaufpreis", suffix:"CHF" },
+    { key:"ekProz", label:"Eigenkapital", suffix:"%", hint:r=>`= ${chf(r.ek)}` },
+    { key:"hyp1Anteil", label:"Hyp 1 – Anteil (amortisierend)", suffix:"%", hint:r=>`= ${chf(r.hyp1_0)}` },
+    { key:"hyp1Rate", label:"Hyp 1 – Zinssatz", suffix:"%" },
+    { key:"tilgungJahre", label:"Tilgung Hyp 1 über", suffix:"Jahre", hint:r=>`Amortisation ${chf(r.amortJ)}/Jahr` },
+    { key:"hyp2Anteil", label:"Hyp 2 – Anteil (stehengelassen)", suffix:"%", hint:r=>`= ${chf(r.hyp2_0)}` },
+    { key:"hyp2Rate", label:"Hyp 2 – Zinssatz", suffix:"%" },
+    { key:"knkProz", label:"Kaufnebenkosten", suffix:"%", hint:r=>`Notar/Grundbuch/Handänderung · ${chf(r.knk)}` },
+  ]},
+  { title:"Laufende Kosten & Wertentwicklung Eigentum", accent:C.buy, fields:[
+    { key:"unterhaltProz", label:"Unterhalt & Rückstellungen", suffix:"% p.a.", hint:()=>"Faustregel ~1% des Werts" },
+    { key:"nebenETMonat", label:"Nebenkosten Eigentum", suffix:"CHF/Mt", hint:()=>"Strom, Wasser, Versich. u.a." },
+    { key:"liegProz", label:"Liegenschaftssteuer", suffix:"% p.a.", hint:()=>"kantonal, oft 0" },
+    { key:"wertProz", label:"Wertsteigerung Immobilie", suffix:"% p.a." },
+    { key:"verkaufProz", label:"Verkaufskosten am Ende", suffix:"%", hint:()=>"Makler/Grundstückgewinnsteuer (optional)" },
+  ]},
+  { title:"Steuern", accent:C.buy, kicker:"Systemwechsel automatisch ab 2029", fields:[
+    { key:"grenzsteuer", label:"Grenzsteuersatz (Haushalt)", suffix:"%", hint:()=>"kantonal/kommunal, manuell" },
+    { key:"emwProz", label:"Eigenmietwert", suffix:"% des Werts", hint:()=>"bis 2028 als Einkommen versteuert" },
+    { key:"pauschaleProz", label:"Unterhaltspauschale (Abzug)", suffix:"% des EMW", hint:()=>"10% (neu) / 20% (älter)" },
+    { key:"startjahr", label:"Startjahr", suffix:"", hint:()=>"steuert den Wechsel 2029" },
+    { key:"ersterwerber", label:"Befristeten Ersterwerber-Schuldzinsabzug ab 2029 berücksichtigen", type:"toggle",
+      hint:"Vereinfachte Abbildung: degressiver Abzug über 10 Jahre ab Kauf." },
+    { key:"ersterwerberCap", label:"Max. Abzug Jahr 1 (Ehepaar)", suffix:"CHF", hint:()=>"sinkt jährlich um 10 Prozentpunkte", showIf:s=>s.ersterwerber },
+  ]},
+  { title:"Miete", accent:C.rent, fields:[
+    { key:"nettoMiete", label:"Nettomiete", suffix:"CHF/Mt" },
+    { key:"nebenMiete", label:"Nebenkosten Miete", suffix:"CHF/Mt" },
+    { key:"mietsteig", label:"Mietzinssteigerung", suffix:"% p.a." },
+  ]},
+  { title:"Annahmen & Haushalt (2 Personen)", accent:C.ink, fields:[
+    { key:"rendite", label:"Anlagerendite (Opportunität)", suffix:"% p.a.", hint:()=>"Rendite auf nicht gebundenes Kapital" },
+    { key:"horizont", label:"Betrachtungszeitraum", suffix:"Jahre" },
+    { key:"eink1", label:"Bruttoeinkommen Person 1", suffix:"CHF/Jahr" },
+    { key:"eink2", label:"Bruttoeinkommen Person 2", suffix:"CHF/Jahr" },
+  ]},
+];
+
+// ---------- Inputs rendern ----------
+const inputsEl = document.getElementById("inputs");
+const dynHints = []; // {el, fn}
+function buildInputs(){
+  inputsEl.innerHTML = "";
+  dynHints.length = 0;
+  SECTIONS.forEach(sec=>{
+    const box = document.createElement("section"); box.className="box";
+    const head = document.createElement("div"); head.className="secHead";
+    head.innerHTML = `<span class="sq" style="background:${sec.accent}"></span><h3>${sec.title}</h3>`+
+      (sec.kicker?`<span class="ki">${sec.kicker}</span>`:"");
+    box.appendChild(head);
+    const grid = document.createElement("div"); grid.className="grid";
+    sec.fields.forEach(f=>{
+      if(f.type==="toggle"){
+        const lab=document.createElement("label"); lab.className="tog";
+        lab.innerHTML = `<input type="checkbox" ${state[f.key]?"checked":""}>`+
+          `<span><span class="tl">${f.label}</span>`+(f.hint?`<span class="hint">${f.hint}</span>`:"")+`</span>`;
+        lab.querySelector("input").addEventListener("change",e=>{ state[f.key]=e.target.checked; buildInputs(); recompute(); });
+        grid.appendChild(lab);
+        return;
+      }
+      if(f.showIf && !f.showIf(state)) return;
+      const lab=document.createElement("label"); lab.className="fld";
+      const hintId = "h_"+f.key;
+      lab.innerHTML = `<span class="l">${f.label}</span>`+
+        `<span class="inwrap"><input type="number" step="any" value="${state[f.key]}">`+
+        (f.suffix?`<span class="suf">${f.suffix}</span>`:"")+`</span>`+
+        `<span class="hint" id="${hintId}"></span>`;
+      const inp = lab.querySelector("input");
+      inp.addEventListener("input", e=>{
+        const v = e.target.value;
+        state[f.key] = v===""?"":parseFloat(v.replace(",","."));
+        recompute();
+      });
+      grid.appendChild(lab);
+      if(f.hint && typeof f.hint==="function"){ dynHints.push({ id:hintId, fn:f.hint }); }
+      else if(f.hint){ const h=lab.querySelector("#"+hintId); if(h) h.textContent=f.hint; }
+    });
+    box.appendChild(grid);
+    inputsEl.appendChild(box);
+  });
+}
+
+// ---------- Chart (SVG) ----------
+const svg = document.getElementById("chart");
+const tip = document.getElementById("tip");
+const PAD = { l:56, r:16, t:16, b:28 }, VW=720, VH=320;
+let chartMap = null;
+
+function drawChart(r){
+  const rows=r.rows, N=rows.length;
+  const plotW=VW-PAD.l-PAD.r, plotH=VH-PAD.t-PAD.b;
+  let lo=0, hi=0;
+  rows.forEach(x=>{ lo=Math.min(lo,x.nwKauf,x.nwMiete); hi=Math.max(hi,x.nwKauf,x.nwMiete); });
+  if(hi===lo) hi=lo+1;
+  const X = i => PAD.l + (N<=1?0:(i/(N-1))*plotW);
+  const Y = v => PAD.t + plotH - ((v-lo)/(hi-lo))*plotH;
+  chartMap = { X, Y, rows, N, lo, hi };
+
+  let g="";
+  // horizontale Gridlinien + Y-Labels
+  const ticks=4;
+  for(let i=0;i<=ticks;i++){
+    const val = lo + (hi-lo)*i/ticks;
+    const y = Y(val);
+    g += `<line x1="${PAD.l}" y1="${y}" x2="${VW-PAD.r}" y2="${y}" stroke="${C.line}" stroke-dasharray="2 4"/>`;
+    g += `<text x="${PAD.l-8}" y="${y+3.5}" text-anchor="end" font-size="10" fill="${C.sub}">${Math.round(val/1000).toLocaleString("de-CH")}k</text>`;
+  }
+  // X-Labels (max ~7)
+  const stepX = Math.max(1, Math.ceil(N/7));
+  for(let i=0;i<N;i+=stepX){
+    g += `<text x="${X(i)}" y="${VH-8}" text-anchor="middle" font-size="10" fill="${C.sub}">${rows[i].jahr}</text>`;
+  }
+  if((N-1)%stepX!==0){ g += `<text x="${X(N-1)}" y="${VH-8}" text-anchor="middle" font-size="10" fill="${C.sub}">${rows[N-1].jahr}</text>`; }
+
+  // Break-even Linie
+  if(r.breakEven){
+    const i = r.breakEven.t-1, x=X(i);
+    g += `<line x1="${x}" y1="${PAD.t}" x2="${x}" y2="${PAD.t+plotH}" stroke="${C.sub}" stroke-dasharray="3 3"/>`;
+    g += `<text x="${x}" y="${PAD.t-3}" text-anchor="middle" font-size="10" fill="${C.sub}">Break-even</text>`;
+  }
+  // Linien
+  const pathFor = key => rows.map((x,i)=>`${i===0?"M":"L"}${X(i).toFixed(1)},${Y(x[key]).toFixed(1)}`).join(" ");
+  g += `<path d="${pathFor("nwKauf")}" fill="none" stroke="${C.buy}" stroke-width="2.5"/>`;
+  g += `<path d="${pathFor("nwMiete")}" fill="none" stroke="${C.rent}" stroke-width="2.5"/>`;
+  // Hover-Elemente
+  g += `<line id="guide" x1="0" y1="${PAD.t}" x2="0" y2="${PAD.t+plotH}" stroke="${C.ink}" stroke-width="1" opacity="0"/>`;
+  g += `<circle id="dotB" r="4" fill="${C.buy}" opacity="0"/><circle id="dotR" r="4" fill="${C.rent}" opacity="0"/>`;
+  svg.innerHTML = g;
+}
+
+function svgXtoIndex(clientX){
+  if(!chartMap) return 0;
+  const rect = svg.getBoundingClientRect();
+  const sx = (clientX-rect.left)*(VW/rect.width); // in viewBox coords
+  const { N } = chartMap;
+  const plotW=VW-PAD.l-PAD.r;
+  let frac=(sx-PAD.l)/plotW; frac=Math.max(0,Math.min(1,frac));
+  return Math.round(frac*(N-1));
+}
+function onMove(e){
+  if(!chartMap) return;
+  const cx = e.touches? e.touches[0].clientX : e.clientX;
+  const i = svgXtoIndex(cx);
+  const row = chartMap.rows[i];
+  const x=chartMap.X(i), yB=chartMap.Y(row.nwKauf), yR=chartMap.Y(row.nwMiete);
+  const guide=svg.querySelector("#guide"), dB=svg.querySelector("#dotB"), dR=svg.querySelector("#dotR");
+  guide.setAttribute("x1",x); guide.setAttribute("x2",x); guide.setAttribute("opacity","0.25");
+  dB.setAttribute("cx",x); dB.setAttribute("cy",yB); dB.setAttribute("opacity","1");
+  dR.setAttribute("cx",x); dR.setAttribute("cy",yR); dR.setAttribute("opacity","1");
+  const rect=svg.getBoundingClientRect();
+  const scale=rect.width/VW;
+  tip.style.display="block";
+  tip.innerHTML = `<div class="ty">Jahr ${row.jahr}</div>`+
+    `<div class="tr"><span class="dot" style="background:${C.buy}"></span>Kaufen&nbsp;<b class="mono">${chf(row.nwKauf)}</b></div>`+
+    `<div class="tr"><span class="dot" style="background:${C.rent}"></span>Mieten&nbsp;<b class="mono">${chf(row.nwMiete)}</b></div>`;
+  let left = x*scale + 14;
+  if(left > rect.width-150) left = x*scale - 150;
+  tip.style.left = Math.max(4,left)+"px";
+  tip.style.top = (Math.min(yB,yR)*scale - 10)+"px";
+}
+function onLeave(){
+  tip.style.display="none";
+  const guide=svg.querySelector("#guide"), dB=svg.querySelector("#dotB"), dR=svg.querySelector("#dotR");
+  if(guide) guide.setAttribute("opacity","0");
+  if(dB) dB.setAttribute("opacity","0");
+  if(dR) dR.setAttribute("opacity","0");
+}
+svg.addEventListener("mousemove",onMove);
+svg.addEventListener("mouseleave",onLeave);
+svg.addEventListener("touchmove",onMove,{passive:true});
+svg.addEventListener("touchend",onLeave);
+
+// ---------- Tabelle ----------
+function buildTable(r){
+  const head = ["Jahr","Zinsen","Tilgung","Unterhalt","Steuer±","Kosten Kauf","Kosten Miete","Resthyp.","Immo-Verm.","Verm. Kauf","Verm. Miete"];
+  let h = `<div class="tableScroll"><table class="mono"><thead><tr>`;
+  head.forEach((t,i)=> h+=`<th style="text-align:${i===0?'left':'right'}">${t}</th>`);
+  h += `</tr></thead><tbody>`;
+  r.rows.forEach(x=>{
+    h += `<tr style="background:${x.emwWeg?'#FFFDF5':'transparent'}">`+
+      `<td style="text-align:left;font-weight:600">${x.jahr}${x.emwWeg?' <span style="color:#C2410C">*</span>':''}</td>`+
+      `<td style="text-align:right">${chf2(x.zinsen)}</td>`+
+      `<td style="text-align:right">${chf2(x.amort)}</td>`+
+      `<td style="text-align:right">${chf2(x.unterhalt)}</td>`+
+      `<td style="text-align:right;color:${x.steuerEffekt<0?C.buy:C.ink}">${x.steuerEffekt<0?'−':'+'}${chf2(Math.abs(x.steuerEffekt))}</td>`+
+      `<td style="text-align:right">${chf2(x.outBuy)}</td>`+
+      `<td style="text-align:right">${chf2(x.outRent)}</td>`+
+      `<td style="text-align:right">${chf2(x.restHyp)}</td>`+
+      `<td style="text-align:right">${chf2(x.immoVermoegen)}</td>`+
+      `<td style="text-align:right;color:${C.buy};font-weight:600">${chf2(x.nwKauf)}</td>`+
+      `<td style="text-align:right;color:${C.rent};font-weight:600">${chf2(x.nwMiete)}</td>`+
+    `</tr>`;
+  });
+  h += `</tbody></table><div style="font-size:11px;color:${C.sub};margin-top:8px">* Jahre ab 2029: ohne Eigenmietwert (Systemwechsel). Beträge gerundet.</div></div>`;
+  return h;
+}
+
+// ---------- Render ----------
+function recompute(){
+  const r = compute(state);
+  const last=r.last, kaufBesser = last.diffNW>=0;
+  const N = Math.round(+state.horizont||0);
+
+  document.getElementById("lede").textContent =
+    `Vergleicht das Nettovermögen nach ${N} Jahren. Beide Haushalte starten mit demselben Kapital (${chf(r.C0)}); wer günstiger wohnt, legt die jährliche Differenz zur erwarteten Rendite an.`;
+
+  document.getElementById("nwKauf").textContent = chf(last.nwKauf);
+  document.getElementById("nwKaufSub").textContent = `Immobilie ${chf(last.immoVermoegen)} + Depot ${chf(last.portB)}`;
+  document.getElementById("nwMiete").textContent = chf(last.nwMiete);
+
+  const verdict=document.getElementById("verdict");
+  verdict.style.background = kaufBesser?C.buy:C.rent;
+  document.getElementById("vTitle").textContent = kaufBesser?"Kaufen liegt vorne":"Mieten liegt vorne";
+  document.getElementById("vDiff").textContent = chf(Math.abs(last.diffNW));
+  document.getElementById("vBreak").textContent = r.breakEven?`Break-even im Jahr ${r.breakEven.jahr}`:"Kein Break-even im Horizont";
+
+  const tColor = r.tragbarkeit<=0.33?C.ok : r.tragbarkeit<=0.40?"#C2410C":C.warn;
+  const tw=document.getElementById("tragWert");
+  tw.textContent = isFinite(r.tragbarkeit)?pct(r.tragbarkeit*100):"—"; tw.style.color=tColor;
+  document.getElementById("kalkKosten").textContent = chf(r.kalkKosten);
+  document.getElementById("brutto").textContent = chf(r.brutto);
+
+  const badges=document.getElementById("badges");
+  const b=(ok,txt)=>`<span class="badge ${ok?'ok':'no'}">${txt}</span>`;
+  badges.innerHTML =
+    b(r.ekOk, r.ekOk?"EK ≥ 20% ✓":"EK < 20% ✗")+
+    b(r.anteileOk, r.anteileOk?"Anteile = 100% ✓":`Anteile = ${r.sumAnteile.toFixed(0)}% ✗`)+
+    b(r.belehnung<=80, `Belehnung ${r.belehnung.toFixed(0)}%`);
+
+  // dyn. Hints
+  dynHints.forEach(d=>{ const el=document.getElementById(d.id); if(el) el.textContent=d.fn(r); });
+
+  // System-Hinweis
+  const lastYear = Math.round(+state.startjahr||0)+N-1;
+  document.getElementById("systemNote").style.display = lastYear>=2029 ? "block" : "none";
+
+  drawChart(r);
+
+  // Tabelle (nur wenn offen)
+  const tblArea=document.getElementById("tblArea");
+  if(tblArea.style.display!=="none") tblArea.innerHTML = buildTable(r);
+  recompute._last = r;
+  updateHash();
+}
+
+// ---------- Toggles & Buttons ----------
+document.getElementById("tblBtn").addEventListener("click", function(){
+  const a=document.getElementById("tblArea");
+  const open = a.style.display==="none";
+  a.style.display = open?"block":"none";
+  this.textContent = (open?"▾":"▸")+" Jahr-für-Jahr-Detail "+(open?"ausblenden":"anzeigen");
+  if(open) a.innerHTML = buildTable(compute(state));
+});
+document.getElementById("mBtn").addEventListener("click", function(){
+  const a=document.getElementById("mArea");
+  const open = a.style.display==="none";
+  a.style.display = open?"block":"none";
+  this.textContent = (open?"▾":"▸")+" Wie wird gerechnet? (Methodik & Annahmen)";
+});
+document.getElementById("printBtn").addEventListener("click", ()=>window.print());
+document.getElementById("resetBtn").addEventListener("click", ()=>{
+  state = Object.assign({}, DEFAULTS);
+  dynHints.length=0; buildInputs(); recompute();
+  try{ history.replaceState(null,"",location.pathname+location.search); }catch(e){}
+});
+
+// ---------- Teilen-Link ----------
+// Nur Werte, die vom Default abweichen, landen im URL-Hash → kurze Links.
+function encodeState(){
+  const parts=[];
+  for(const k in DEFAULTS){
+    const dv=DEFAULTS[k], v=state[k];
+    const cur=(typeof dv==="boolean")?(v?1:0):v;
+    const def=(typeof dv==="boolean")?(dv?1:0):dv;
+    if(String(cur)!==String(def) && cur!=="" && isDef(cur)) parts.push(k+"="+encodeURIComponent(cur));
+  }
+  return parts.join("&");
+}
+function isDef(x){ return x!==undefined && x!==null; }
+function buildShareURL(){
+  const q=encodeState();
+  const base=location.href.split("#")[0];
+  return q ? base+"#"+q : base;
+}
+function applyHash(){
+  const h=(location.hash||"").replace(/^#/,"");
+  if(!h) return;
+  h.split("&").forEach(pair=>{
+    const i=pair.indexOf("="); if(i<0) return;
+    const k=decodeURIComponent(pair.slice(0,i));
+    if(!(k in DEFAULTS)) return;
+    const raw=decodeURIComponent(pair.slice(i+1));
+    if(typeof DEFAULTS[k]==="boolean") state[k]=(raw==="1"||raw==="true");
+    else { const n=parseFloat(raw); if(isFinite(n)) state[k]=n; }
+  });
+}
+function updateHash(){
+  try{
+    const q=encodeState();
+    history.replaceState(null,"", q ? "#"+q : location.pathname+location.search);
+  }catch(e){ /* z.B. in eingebetteter Vorschau gesperrt — egal */ }
+}
+async function copyShareLink(){
+  const url=buildShareURL();
+  const btn=document.getElementById("shareBtn");
+  const done=ok=>{ btn.textContent= ok?"Link kopiert ✓":"Link unten — manuell kopieren";
+    setTimeout(()=>btn.textContent="Teilen-Link kopieren", 2200); };
+  try{
+    await navigator.clipboard.writeText(url); done(true); return;
+  }catch(e){}
+  try{
+    const ta=document.createElement("textarea"); ta.value=url;
+    ta.style.position="fixed"; ta.style.opacity="0"; document.body.appendChild(ta);
+    ta.select(); const ok=document.execCommand("copy"); document.body.removeChild(ta);
+    if(ok){ done(true); return; }
+  }catch(e){}
+  window.prompt("Link kopieren (Strg/Cmd+C):", url); done(false);
+}
+document.getElementById("shareBtn").addEventListener("click", copyShareLink);
+
+// ---------- Init ----------
+applyHash();
+buildInputs();
+recompute();
+window.addEventListener("resize", ()=>{ if(recompute._last) drawChart(recompute._last); });
+</script>
+</body>
+</html>
