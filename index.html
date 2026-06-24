@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Kaufen vs. Mieten — Schweizer Wohneigentum</title>
+<title>Kaufen vs. Mieten / Renditeliegenschaft vs. Aktien — Schweiz</title>
 <style>
   @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
   :root{
@@ -15,27 +15,31 @@
     font-family:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif; padding:24px 16px 60px; }
   .wrap{ max-width:980px; margin:0 auto; }
   .mono{ font-family:ui-monospace,'SFMono-Regular',Menlo,monospace; font-variant-numeric:tabular-nums; }
-  h1{ margin:6px 0 8px; font-size:34px; font-weight:700; letter-spacing:-.025em; line-height:1.05; }
+  h1{ margin:6px 0 8px; font-size:32px; font-weight:700; letter-spacing:-.025em; line-height:1.05; }
   .kicker{ font-size:12px; font-weight:600; color:var(--sub); letter-spacing:.08em; text-transform:uppercase; }
-  .lede{ margin:0; font-size:14.5px; color:var(--sub); max-width:640px; line-height:1.5; }
+  .lede{ margin:0; font-size:14.5px; color:var(--sub); max-width:660px; line-height:1.5; }
 
-  .hero{ display:grid; grid-template-columns:1fr 1fr 1fr; gap:12px; margin:22px 0 16px; }
+  .seg{ display:inline-flex; background:#ECECEA; border-radius:11px; padding:4px; margin:18px 0 4px; gap:4px; }
+  .seg button{ border:none; background:none; padding:9px 16px; border-radius:8px; font-size:13.5px; font-weight:600;
+    color:var(--sub); cursor:pointer; font-family:inherit; transition:all .12s; }
+  .seg button.active{ background:var(--paper); color:var(--ink); box-shadow:0 1px 3px rgba(0,0,0,.08); }
+
+  .hero{ display:grid; grid-template-columns:1fr 1fr 1fr; gap:12px; margin:18px 0 16px; }
   .card{ background:var(--paper); border:1px solid var(--line); border-radius:14px; padding:18px; }
   .resCard .lbl{ display:flex; align-items:center; gap:7px; margin-bottom:6px; font-size:12px; font-weight:600; }
   .dot{ width:8px; height:8px; border-radius:2px; display:inline-block; }
-  .resCard .big{ font-size:27px; font-weight:700; letter-spacing:-.02em; }
+  .resCard .big{ font-size:26px; font-weight:700; letter-spacing:-.02em; }
   .resCard .sub{ font-size:11.5px; color:var(--sub); margin-top:3px; line-height:1.4; }
   .verdict{ border-radius:14px; padding:18px; color:#fff; display:flex; flex-direction:column; justify-content:center; }
   .verdict .v1{ font-size:12px; opacity:.85; font-weight:600; }
-  .verdict .v2{ font-size:26px; font-weight:700; margin:2px 0; letter-spacing:-.02em; }
+  .verdict .v2{ font-size:25px; font-weight:700; margin:2px 0; letter-spacing:-.02em; }
   .verdict .v3{ font-size:11.5px; opacity:.85; }
 
   .strip{ background:var(--paper); border:1px solid var(--line); border-radius:14px; padding:14px 18px;
-    margin-bottom:16px; display:flex; flex-wrap:wrap; gap:20px; align-items:center; }
-  .strip .t1{ font-size:11px; color:var(--sub); font-weight:600; }
-  .strip .t2{ font-size:22px; font-weight:700; }
-  .strip .t2s{ font-size:18px; font-weight:700; }
-  .strip .t3{ font-size:11px; color:var(--sub); }
+    margin-bottom:16px; display:flex; flex-wrap:wrap; gap:18px 20px; align-items:center; }
+  .metric .t1{ font-size:11px; color:var(--sub); font-weight:600; }
+  .metric .t2{ font-size:20px; font-weight:700; }
+  .metric .t3{ font-size:11px; color:var(--sub); }
   .vsep{ width:1px; height:40px; background:var(--line); }
   .badges{ margin-left:auto; display:flex; gap:8px; flex-wrap:wrap; }
   .badge{ font-size:11px; font-weight:600; padding:5px 9px; border-radius:999px; white-space:nowrap; border:1px solid; }
@@ -52,7 +56,7 @@
   label.fld{ display:block; margin-bottom:14px; }
   label.fld .l{ display:block; font-size:12.5px; color:var(--ink); font-weight:600; margin-bottom:5px; letter-spacing:-.01em; }
   .inwrap{ position:relative; display:block; }
-  label.fld input[type=number]{ width:100%; padding:9px 46px 9px 11px; border:1px solid var(--line);
+  label.fld input[type=number]{ width:100%; padding:9px 50px 9px 11px; border:1px solid var(--line);
     border-radius:8px; font-size:15px; color:var(--ink); background:var(--paper); outline:none;
     font-family:ui-monospace,'SFMono-Regular',Menlo,monospace; font-variant-numeric:tabular-nums; }
   label.fld input[type=number]:focus{ border-color:var(--ink); }
@@ -63,7 +67,7 @@
   label.tog .tl{ font-size:12.5px; font-weight:600; }
 
   .chartBox{ background:var(--paper); border:1px solid var(--line); border-radius:14px; padding:18px 16px 12px; margin-bottom:16px; }
-  .chartHead{ display:flex; align-items:baseline; gap:10px; margin-bottom:6px; padding-left:4px; }
+  .chartHead{ display:flex; align-items:baseline; gap:10px; margin-bottom:6px; padding-left:4px; flex-wrap:wrap; }
   .chartHead h3{ margin:0; font-size:14px; font-weight:700; }
   .chartHead .cs{ font-size:11.5px; color:var(--sub); }
   .legend{ margin-left:auto; display:flex; gap:14px; font-size:12px; }
@@ -74,8 +78,9 @@
   #tip .ty{ font-weight:700; margin-bottom:4px; }
   #tip .tr{ display:flex; align-items:center; gap:6px; }
 
-  .note{ background:#FFF8E6; border:1px solid #F2DFA0; border-radius:12px; padding:12px 16px; margin-bottom:16px;
-    font-size:12.5px; color:#7A5B00; line-height:1.5; }
+  .note{ border-radius:12px; padding:12px 16px; margin-bottom:16px; font-size:12.5px; line-height:1.5; }
+  .note.amber{ background:#FFF8E6; border:1px solid #F2DFA0; color:#7A5B00; }
+  .note.green{ background:var(--buySoft); border:1px solid #0E7C6633; color:#0a5a4a; }
   .toolbar{ display:flex; gap:10px; flex-wrap:wrap; margin-bottom:16px; }
   .btn{ background:var(--paper); border:1px solid var(--line); border-radius:9px; padding:9px 14px;
     font-size:13px; font-weight:600; color:var(--ink); cursor:pointer; font-family:inherit; }
@@ -91,30 +96,34 @@
   tbody tr{ border-bottom:1px solid var(--line); }
   .tableScroll{ overflow-x:auto; margin-top:14px; }
   .method p{ margin:0 0 10px; }
-  .disc{ font-size:11.5px; color:var(--sub); line-height:1.5; text-align:center; max-width:720px; margin:0 auto; }
+  .disc{ font-size:11.5px; color:var(--sub); line-height:1.5; text-align:center; max-width:740px; margin:0 auto; }
 
-  @media (max-width:760px){ .hero{ grid-template-columns:1fr; } h1{ font-size:28px; } }
-  @media print{ body{ background:#fff; } .toolbar,.note{ display:none; } }
+  @media (max-width:760px){ .hero{ grid-template-columns:1fr; } h1{ font-size:26px; } }
+  @media print{ body{ background:#fff; } .toolbar,.note,.seg{ display:none; } }
 </style>
 </head>
 <body>
 <div class="wrap">
   <header>
-    <div class="kicker">Schweizer Wohneigentum · 2-Hypotheken-Modell</div>
-    <h1>Kaufen <span style="color:var(--sub);font-weight:400">vs.</span> Mieten</h1>
+    <div class="kicker" id="kickerTxt">Schweizer Wohneigentum · 2-Hypotheken-Modell</div>
+    <h1 id="titleTxt">Kaufen <span style="color:var(--sub);font-weight:400">vs.</span> Mieten</h1>
+    <div class="seg" id="segCtl">
+      <button data-m="eigen" class="active">Eigennutzung</button>
+      <button data-m="rendite">Renditeliegenschaft</button>
+    </div>
     <p class="lede" id="lede"></p>
   </header>
 
   <div class="hero">
     <div class="card resCard">
-      <div class="lbl" style="color:var(--buy)"><span class="dot" style="background:var(--buy)"></span>Nettovermögen Kaufen</div>
-      <div class="big mono" id="nwKauf">—</div>
-      <div class="sub" id="nwKaufSub"></div>
+      <div class="lbl" id="lblA"><span class="dot" id="cardDotA"></span><span id="lblAtxt"></span></div>
+      <div class="big mono" id="valA">—</div>
+      <div class="sub" id="subA"></div>
     </div>
     <div class="card resCard">
-      <div class="lbl" style="color:var(--rent)"><span class="dot" style="background:var(--rent)"></span>Nettovermögen Mieten</div>
-      <div class="big mono" id="nwMiete">—</div>
-      <div class="sub">Angelegtes Kapital inkl. Rendite</div>
+      <div class="lbl" id="lblB"><span class="dot" id="cardDotB"></span><span id="lblBtxt"></span></div>
+      <div class="big mono" id="valB">—</div>
+      <div class="sub" id="subB"></div>
     </div>
     <div class="verdict" id="verdict">
       <div class="v1" id="vTitle"></div>
@@ -123,33 +132,15 @@
     </div>
   </div>
 
-  <div class="strip">
-    <div>
-      <div class="t1">Tragbarkeit (kalk. 5%)</div>
-      <div class="t2 mono" id="tragWert">—</div>
-      <div class="t3">Richtwert ≤ 33% des Bruttoeinkommens</div>
-    </div>
-    <div class="vsep"></div>
-    <div>
-      <div class="t1">Kalk. Wohnkosten / Jahr</div>
-      <div class="t2s mono" id="kalkKosten">—</div>
-      <div class="t3">5% Zins + 1% Unterhalt + Amortisation</div>
-    </div>
-    <div class="vsep"></div>
-    <div>
-      <div class="t1">Bruttoeinkommen (2 Pers.)</div>
-      <div class="t2s mono" id="brutto">—</div>
-    </div>
-    <div class="badges" id="badges"></div>
-  </div>
+  <div class="strip" id="strip"></div>
 
   <div class="chartBox">
     <div class="chartHead">
-      <h3>Vermögensentwicklung</h3>
+      <h3 id="chartTitle">Vermögensentwicklung</h3>
       <span class="cs">Nettovermögen pro Jahr</span>
       <div class="legend">
-        <span><span class="dot" style="background:var(--buy)"></span>Kaufen</span>
-        <span><span class="dot" style="background:var(--rent)"></span>Mieten</span>
+        <span><span class="dot" style="background:var(--buy)"></span><span id="legA">A</span></span>
+        <span><span class="dot" style="background:var(--rent)"></span><span id="legB">B</span></span>
       </div>
     </div>
     <div id="chartWrap">
@@ -158,10 +149,15 @@
     </div>
   </div>
 
-  <div class="note" id="systemNote" style="display:none">
+  <div class="note amber" id="noteEigen" style="display:none">
     <strong>Systemwechsel ab 2029 berücksichtigt:</strong> Ab dem Steuerjahr 2029 entfällt der Eigenmietwert; gleichzeitig
     fallen Schuldzins- und Unterhaltsabzug für selbstgenutztes Eigentum grundsätzlich weg. Der Rechner schaltet dies ab 2029
     automatisch um. Optional kannst du den befristeten Ersterwerber-Schuldzinsabzug aktivieren.
+  </div>
+  <div class="note green" id="noteRendite" style="display:none">
+    <strong>Fremdvermietung:</strong> Bei vermieteten Objekten gibt es keinen Eigenmietwert — die tatsächlichen Mieteinnahmen
+    werden als Einkommen besteuert, Schuldzinsen und Unterhalt bleiben abziehbar. Den Systemwechsel 2029 gibt es hier nicht.
+    Verglichen wird die gehebelte Liegenschaft mit demselben Kapital in einem Aktiendepot.
   </div>
 
   <div id="inputs"></div>
@@ -173,15 +169,7 @@
 
   <section class="box method">
     <button class="linkbtn" id="mBtn">▸ Wie wird gerechnet? (Methodik & Annahmen)</button>
-    <div id="mArea" style="display:none; font-size:13px; color:#3a3b40; line-height:1.65; margin-top:12px">
-      <p><strong>Fairer Vergleich.</strong> Beide Haushalte starten mit identischem Kapital (Eigenkapital + Kaufnebenkosten). Der Käufer bindet es in Immobilie und Gebühren, der Mieter legt es an. In jedem Jahr legt der günstiger wohnende Haushalt die Kostendifferenz zur Anlagerendite an. Verglichen wird am Ende das Nettovermögen.</p>
-      <p><strong>Kaufen – Nettovermögen</strong> = Immobilienwert (mit Wertsteigerung) − Restschuld beider Hypotheken − allfällige Verkaufskosten + angelegte Differenzen.</p>
-      <p><strong>Mieten – Nettovermögen</strong> = Startkapital + angelegte Differenzen, je zur Anlagerendite verzinst.</p>
-      <p><strong>Hypotheken.</strong> Hyp 1 (Default 13% des Preises) wird linear über die Tilgungsdauer amortisiert; die Zinslast sinkt entsprechend. Hyp 2 (67%) bleibt stehen. Beide Zinssätze sind frei eintragbar.</p>
-      <p><strong>Steuern bis 2028.</strong> Eigenmietwert wird als Einkommen besteuert; Schuldzinsen und Unterhaltspauschale sind abziehbar. Steuereffekt = Grenzsteuersatz × (Eigenmietwert − Schuldzinsen − Unterhaltspauschale). Negativ = Steuerersparnis.</p>
-      <p><strong>Steuern ab 2029.</strong> Kein Eigenmietwert mehr, dafür entfallen Schuldzins- und Unterhaltsabzug für Selbstnutzer. Optional: befristeter, degressiver Ersterwerber-Schuldzinsabzug.</p>
-      <p style="margin-bottom:0"><strong>Tragbarkeit.</strong> Kalkulatorisch mit 5% auf die gesamte Hypothek, 1% Unterhalt und der Amortisation; tragbar gilt als ≤ 33% des Bruttoeinkommens beider Personen.</p>
-    </div>
+    <div id="mArea" style="display:none; font-size:13px; color:#3a3b40; line-height:1.65; margin-top:12px"></div>
   </section>
 
   <div class="toolbar">
@@ -192,8 +180,9 @@
 
   <p class="disc">
     Vereinfachtes Modell zu Informationszwecken — keine Steuer- oder Anlageberatung. Steuern sind progressiv und kantonal
-    sehr unterschiedlich; der Grenzsteuersatz ist eine Näherung. Hypothekarzinsen Mitte 2026 als Orientierung:
-    10-J-Festhypothek rund 1.5–1.9%, SARON tiefer. Für eine verbindliche Beurteilung eine Fachperson beiziehen.
+    sehr unterschiedlich; der Grenzsteuersatz ist eine Näherung. Aktienrenditen sind nicht garantiert und schwanken.
+    Hypothekarzinsen Mitte 2026 als Orientierung: 10-J-Festhypothek rund 1.5–1.9%, SARON tiefer. Für eine verbindliche
+    Beurteilung eine Fachperson beiziehen.
   </p>
 </div>
 
@@ -203,96 +192,164 @@ const C = { ink:"#1A1B1E", sub:"#6B7280", line:"#E3E4E8", paper:"#FFFFFF",
   buy:"#0E7C66", buySoft:"#E3F2EE", rent:"#B45309", rentSoft:"#FBEFDD", warn:"#B91C1C", ok:"#0E7C66" };
 
 const DEFAULTS = {
+  modus:"eigen",
   kaufpreis:1200000, ekProz:20, hyp1Anteil:13, hyp2Anteil:67, hyp1Rate:1.5, hyp2Rate:1.5,
   tilgungJahre:15, knkProz:1.5, unterhaltProz:1.0, nebenETMonat:250, liegProz:0, wertProz:1.0,
   verkaufProz:0, grenzsteuer:30, emwProz:2.8, pauschaleProz:20, startjahr:2026,
   ersterwerber:false, ersterwerberCap:10000, nettoMiete:2800, nebenMiete:250, mietsteig:1.0,
-  rendite:3.0, horizont:15, eink1:90000, eink2:70000
+  rendite:3.0, horizont:15, eink1:90000, eink2:70000,
+  // Renditeliegenschaft
+  mietEinnahmenMonat:4000, leerstandProz:5, verwaltungProz:5, aktienRendite:6.0
 };
 let state = Object.assign({}, DEFAULTS);
 
-// ---------- Formatter ----------
 const fmtCHF = new Intl.NumberFormat("de-CH",{style:"currency",currency:"CHF",maximumFractionDigits:0});
 const fmtN   = new Intl.NumberFormat("de-CH",{maximumFractionDigits:0});
 const chf  = n => isFinite(n) ? fmtCHF.format(Math.round(n)) : "—";
 const chf2 = n => isFinite(n) ? fmtN.format(Math.round(n)) : "—";
-const pct  = n => n.toLocaleString("de-CH",{maximumFractionDigits:1}) + "%";
+const pct  = n => (isFinite(n)? n.toLocaleString("de-CH",{maximumFractionDigits:1}) : "—") + "%";
+const signCHF = n => (n<0?"−":"+") + chf2(Math.abs(n));
 
-// ---------- Berechnung ----------
-function compute(s){
-  const p = +s.kaufpreis||0;
-  const ek = p*(+s.ekProz||0)/100;
-  const hyp1_0 = p*(+s.hyp1Anteil||0)/100;
-  const hyp2_0 = p*(+s.hyp2Anteil||0)/100;
-  const knk = p*(+s.knkProz||0)/100;
-  const C0 = ek + knk;
-  const tj = Math.max(1, +s.tilgungJahre||1);
-  const amortJ = hyp1_0 / tj;
-  const N = Math.max(1, Math.round(+s.horizont||1));
-  const rr = (+s.rendite||0)/100;
-  const w  = (+s.wertProz||0)/100;
-  const gs = (+s.grenzsteuer||0)/100;
-
-  let portB=0, portR=C0, hyp1Saldo=hyp1_0;
-  const rows=[];
+/* ============================ BERECHNUNG: EIGENNUTZUNG ============================ */
+function computeEigen(s){
+  const p=+s.kaufpreis||0, ek=p*(+s.ekProz||0)/100, hyp1_0=p*(+s.hyp1Anteil||0)/100, hyp2_0=p*(+s.hyp2Anteil||0)/100;
+  const knk=p*(+s.knkProz||0)/100, C0=ek+knk, tj=Math.max(1,+s.tilgungJahre||1), amortJ=hyp1_0/tj;
+  const N=Math.max(1,Math.round(+s.horizont||1)), rr=(+s.rendite||0)/100, w=(+s.wertProz||0)/100, gs=(+s.grenzsteuer||0)/100;
+  let portB=0, portR=C0, hyp1Saldo=hyp1_0; const rows=[];
   for(let t=1;t<=N;t++){
-    const jahr = Math.round(+s.startjahr||0)+t-1;
-    const emwWeg = jahr>=2029;
-    const valBegin = p*Math.pow(1+w,t-1);
-    const valEnd   = p*Math.pow(1+w,t);
-    const amort = t<=tj ? amortJ : 0;
-    const zinsen = hyp1Saldo*((+s.hyp1Rate||0)/100) + hyp2_0*((+s.hyp2Rate||0)/100);
-    const unterhalt = valBegin*((+s.unterhaltProz||0)/100);
-    const nebenET = (+s.nebenETMonat||0)*12;
-    const liegSt = valBegin*((+s.liegProz||0)/100);
-
-    const emw = emwWeg ? 0 : valBegin*((+s.emwProz||0)/100);
-    const unterhAbzug = emwWeg ? 0 : emw*((+s.pauschaleProz||0)/100);
+    const jahr=Math.round(+s.startjahr||0)+t-1, emwWeg=jahr>=2029;
+    const valBegin=p*Math.pow(1+w,t-1), valEnd=p*Math.pow(1+w,t), amort=t<=tj?amortJ:0;
+    const zinsen=hyp1Saldo*((+s.hyp1Rate||0)/100)+hyp2_0*((+s.hyp2Rate||0)/100);
+    const unterhalt=valBegin*((+s.unterhaltProz||0)/100), nebenET=(+s.nebenETMonat||0)*12, liegSt=valBegin*((+s.liegProz||0)/100);
+    const emw=emwWeg?0:valBegin*((+s.emwProz||0)/100), unterhAbzug=emwWeg?0:emw*((+s.pauschaleProz||0)/100);
     let zinsAbzug;
-    if(!emwWeg){ zinsAbzug = zinsen; }
-    else if(s.ersterwerber){
-      const cap = (+s.ersterwerberCap||0)*Math.max(0,1-0.1*(t-1));
-      zinsAbzug = Math.min(zinsen, cap);
-    } else { zinsAbzug = 0; }
-    const steuerEffekt = gs*(emw - zinsAbzug - unterhAbzug);
-
-    const outBuy = zinsen + amort + unterhalt + nebenET + liegSt + steuerEffekt;
-    const miete = ((+s.nettoMiete||0)+(+s.nebenMiete||0))*12*Math.pow(1+(+s.mietsteig||0)/100, t-1);
-    const outRent = miete;
-
-    portB *= 1+rr; portR *= 1+rr;
-    const diff = outBuy - outRent;
-    if(diff<0) portB += -diff; else portR += diff;
-
-    hyp1Saldo = Math.max(hyp1Saldo - amort, 0);
-    const restHyp = hyp1Saldo + hyp2_0;
-    const verkaufskosten = t===N ? valEnd*((+s.verkaufProz||0)/100) : 0;
-    const immoVermoegen = valEnd - restHyp - verkaufskosten;
-    const nwKauf = immoVermoegen + portB;
-    const nwMiete = portR;
-
-    rows.push({ jahr,t,emwWeg,zinsen,amort,unterhalt,nebenET,liegSt,emw,steuerEffekt,
-      outBuy,outRent,restHyp,valEnd,immoVermoegen,portB,portR,nwKauf,nwMiete,
-      diffNW: nwKauf-nwMiete });
+    if(!emwWeg) zinsAbzug=zinsen;
+    else if(s.ersterwerber){ const cap=(+s.ersterwerberCap||0)*Math.max(0,1-0.1*(t-1)); zinsAbzug=Math.min(zinsen,cap); }
+    else zinsAbzug=0;
+    const steuerEffekt=gs*(emw-zinsAbzug-unterhAbzug);
+    const outBuy=zinsen+amort+unterhalt+nebenET+liegSt+steuerEffekt;
+    const miete=((+s.nettoMiete||0)+(+s.nebenMiete||0))*12*Math.pow(1+(+s.mietsteig||0)/100,t-1);
+    portB*=1+rr; portR*=1+rr; const diff=outBuy-miete; if(diff<0) portB+=-diff; else portR+=diff;
+    hyp1Saldo=Math.max(hyp1Saldo-amort,0); const restHyp=hyp1Saldo+hyp2_0;
+    const verkaufskosten=t===N?valEnd*((+s.verkaufProz||0)/100):0, immo=valEnd-restHyp-verkaufskosten;
+    const nwA=immo+portB, nwB=portR;
+    rows.push({jahr,t,emwWeg,zinsen,amort,unterhalt,steuerEffekt,outBuy,outRent:miete,restHyp,immo,portB,portR,nwA,nwB,diffNW:nwA-nwB});
   }
-  const last = rows[rows.length-1];
-  const breakEven = rows.find(x=>x.diffNW>=0);
-  const brutto = (+s.eink1||0)+(+s.eink2||0);
-  const totalHyp = hyp1_0+hyp2_0;
-  const kalkKosten = totalHyp*0.05 + p*0.01 + amortJ;
-  const tragbarkeit = brutto>0 ? kalkKosten/brutto : Infinity;
-  const ekOk = (+s.ekProz||0) >= 20;
-  const sumAnteile = (+s.ekProz||0)+(+s.hyp1Anteil||0)+(+s.hyp2Anteil||0);
-  const anteileOk = Math.abs(sumAnteile-100) < 0.01;
-  const belehnung = (+s.hyp1Anteil||0)+(+s.hyp2Anteil||0);
+  const last=rows[rows.length-1], breakEven=rows.find(x=>x.diffNW>=0);
+  const brutto=(+s.eink1||0)+(+s.eink2||0), totalHyp=hyp1_0+hyp2_0, kalkKosten=totalHyp*0.05+p*0.01+amortJ;
+  const tragbarkeit=brutto>0?kalkKosten/brutto:Infinity, ekOk=(+s.ekProz||0)>=20;
+  const sumAnteile=(+s.ekProz||0)+(+s.hyp1Anteil||0)+(+s.hyp2Anteil||0), anteileOk=Math.abs(sumAnteile-100)<0.01;
+  const belehnung=(+s.hyp1Anteil||0)+(+s.hyp2Anteil||0);
+  const tColor=tragbarkeit<=0.33?C.ok:tragbarkeit<=0.40?"#C2410C":C.warn;
 
-  return { rows,last,breakEven,ek,hyp1_0,hyp2_0,knk,C0,amortJ,brutto,kalkKosten,
-    tragbarkeit,ekOk,anteileOk,belehnung,totalHyp,sumAnteile };
+  return {
+    modus:"eigen", rows, last, breakEven, C0, ek, hyp1_0, hyp2_0, knk, amortJ,
+    labelA:"Nettovermögen Kaufen", labelB:"Nettovermögen Mieten", legA:"Kaufen", legB:"Mieten",
+    colorA:C.buy, colorB:C.rent, valA:last.nwA, valB:last.nwB,
+    subA:`Immobilie ${chf(last.immo)} + Depot ${chf(last.portB)}`, subB:"Angelegtes Kapital inkl. Rendite",
+    betterA:last.diffNW>=0, diff:Math.abs(last.diffNW),
+    titleBetter: last.diffNW>=0?"Kaufen liegt vorne":"Mieten liegt vorne",
+    breakText: breakEven?`Break-even im Jahr ${breakEven.jahr}`:"Kein Break-even im Horizont",
+    metrics:[
+      {t1:"Tragbarkeit (kalk. 5%)", t2:isFinite(tragbarkeit)?pct(tragbarkeit*100):"—", t3:"Richtwert ≤ 33% des Bruttoeink.", color:tColor},
+      {t1:"Kalk. Wohnkosten / Jahr", t2:chf(kalkKosten), t3:"5% Zins + 1% Unterhalt + Amort."},
+      {t1:"Bruttoeinkommen (2 Pers.)", t2:chf(brutto), t3:""},
+    ],
+    badges:[
+      {ok:ekOk, text:ekOk?"EK ≥ 20% ✓":"EK < 20% ✗"},
+      {ok:anteileOk, text:anteileOk?"Anteile = 100% ✓":`Anteile = ${sumAnteile.toFixed(0)}% ✗`},
+      {ok:belehnung<=80, text:`Belehnung ${belehnung.toFixed(0)}%`},
+    ],
+    showNote:"eigen",
+    tableHead:["Jahr","Zinsen","Tilgung","Unterhalt","Steuer±","Kosten Kauf","Kosten Miete","Resthyp.","Immo-Verm.","Verm. Kauf","Verm. Miete"],
+    tableRow:x=>[
+      {v:x.jahr+(x.emwWeg?' <span style="color:#C2410C">*</span>':''), align:"left", bold:true},
+      {v:chf2(x.zinsen)},{v:chf2(x.amort)},{v:chf2(x.unterhalt)},
+      {v:signCHF(x.steuerEffekt), color:x.steuerEffekt<0?C.buy:C.ink},
+      {v:chf2(x.outBuy)},{v:chf2(x.outRent)},{v:chf2(x.restHyp)},{v:chf2(x.immo)},
+      {v:chf2(x.nwA), color:C.buy, bold:true},{v:chf2(x.nwB), color:C.rent, bold:true},
+    ],
+    tableFoot:"* Jahre ab 2029: ohne Eigenmietwert (Systemwechsel). Beträge gerundet.",
+  };
 }
 
-// ---------- Eingabefelder ----------
+/* ====================== BERECHNUNG: RENDITELIEGENSCHAFT ====================== */
+function computeRendite(s){
+  const p=+s.kaufpreis||0, ek=p*(+s.ekProz||0)/100, hyp1_0=p*(+s.hyp1Anteil||0)/100, hyp2_0=p*(+s.hyp2Anteil||0)/100;
+  const knk=p*(+s.knkProz||0)/100, C0=ek+knk, tj=Math.max(1,+s.tilgungJahre||1), amortJ=hyp1_0/tj;
+  const N=Math.max(1,Math.round(+s.horizont||1)), rStock=(+s.aktienRendite||0)/100, w=(+s.wertProz||0)/100, gs=(+s.grenzsteuer||0)/100;
+  let portStock=C0, portProp=0, hyp1Saldo=hyp1_0; const rows=[];
+  let firstYear=null;
+  for(let t=1;t<=N;t++){
+    const jahr=Math.round(+s.startjahr||0)+t-1;
+    const valBegin=p*Math.pow(1+w,t-1), valEnd=p*Math.pow(1+w,t), amort=t<=tj?amortJ:0;
+    const zinsen=hyp1Saldo*((+s.hyp1Rate||0)/100)+hyp2_0*((+s.hyp2Rate||0)/100);
+    const bruttoMiete=(+s.mietEinnahmenMonat||0)*12*Math.pow(1+(+s.mietsteig||0)/100,t-1);
+    const effektivMiete=bruttoMiete*(1-(+s.leerstandProz||0)/100);
+    const verwaltung=effektivMiete*((+s.verwaltungProz||0)/100);
+    const unterhalt=valBegin*((+s.unterhaltProz||0)/100), liegSt=valBegin*((+s.liegProz||0)/100);
+    const steuerbar=effektivMiete-zinsen-unterhalt-verwaltung-liegSt;
+    const steuer=gs*steuerbar; // <0 = Steuerersparnis bei Verlust
+    const cfVorAmort=effektivMiete-zinsen-unterhalt-verwaltung-liegSt-steuer;
+    const cf=cfVorAmort-amort;
+    portStock*=1+rStock; portProp*=1+rStock;
+    if(cf>=0) portProp+=cf; else portStock+=-cf;
+    hyp1Saldo=Math.max(hyp1Saldo-amort,0); const restHyp=hyp1Saldo+hyp2_0;
+    const verkaufskosten=t===N?valEnd*((+s.verkaufProz||0)/100):0, immo=valEnd-restHyp-verkaufskosten;
+    const nwA=immo+portProp, nwB=portStock;
+    const row={jahr,t,bruttoMiete,effektivMiete,zinsen,amort,unterhalt,verwaltung,liegSt,steuer,cfVorAmort,cf,restHyp,immo,portProp,portStock,nwA,nwB,diffNW:nwA-nwB};
+    if(t===1) firstYear=row;
+    rows.push(row);
+  }
+  const last=rows[rows.length-1], breakEven=rows.find(x=>x.diffNW>=0);
+  const bruttorendite=p>0?((+s.mietEinnahmenMonat||0)*12)/p:0;
+  const betriebskosten1=firstYear.unterhalt+firstYear.verwaltung+firstYear.liegSt;
+  const nettorendite=(p+knk)>0?(firstYear.effektivMiete-betriebskosten1)/(p+knk):0;
+  const ekRendite=ek>0?firstYear.cfVorAmort/ek:0;
+  const cfMonat1=firstYear.cf/12;
+  const sumAnteile=(+s.ekProz||0)+(+s.hyp1Anteil||0)+(+s.hyp2Anteil||0), anteileOk=Math.abs(sumAnteile-100)<0.01;
+  const belehnung=(+s.hyp1Anteil||0)+(+s.hyp2Anteil||0), ek25=(+s.ekProz||0)>=25;
+  const cfOk=firstYear.cf>=0;
+
+  return {
+    modus:"rendite", rows, last, breakEven, C0, ek, hyp1_0, hyp2_0, knk, amortJ,
+    labelA:"Endvermögen Liegenschaft", labelB:"Endvermögen Aktiendepot", legA:"Liegenschaft", legB:"Aktiendepot",
+    colorA:C.buy, colorB:C.rent, valA:last.nwA, valB:last.nwB,
+    subA:`Immobilie ${chf(last.immo)} + reinvest. Cashflow ${chf(last.portProp)}`,
+    subB:`${chf(C0)} Startkapital zu ${pct(+s.aktienRendite||0)} p.a.`,
+    betterA:last.diffNW>=0, diff:Math.abs(last.diffNW),
+    titleBetter: last.diffNW>=0?"Liegenschaft liegt vorne":"Aktiendepot liegt vorne",
+    breakText: breakEven?`Break-even im Jahr ${breakEven.jahr}`:"Kein Break-even im Horizont",
+    metrics:[
+      {t1:"Bruttorendite", t2:pct(bruttorendite*100), t3:"Soll-Mietzins / Kaufpreis"},
+      {t1:"Nettorendite", t2:pct(nettorendite*100), t3:"nach Betriebskosten, vor Finanz."},
+      {t1:"EK-Rendite (Cash-on-Cash)", t2:pct(ekRendite*100), t3:"Cashflow vor Amort. / EK", color: ekRendite<0?C.warn:C.ink},
+      {t1:"Cashflow Jahr 1", t2:signCHF(cfMonat1)+"/Mt", t3:"nach Amortisation & Steuern", color: cfMonat1<0?C.warn:C.ok},
+    ],
+    badges:[
+      {ok:ek25, text:ek25?"EK ≥ 25% ✓":"EK < 25% (Rendite-Objekt)"},
+      {ok:anteileOk, text:anteileOk?"Anteile = 100% ✓":`Anteile = ${sumAnteile.toFixed(0)}% ✗`},
+      {ok:cfOk, text:cfOk?"Cashflow positiv ✓":"Cashflow negativ – Zuschuss"},
+    ],
+    showNote:"rendite",
+    tableHead:["Jahr","Mietertrag","Zinsen","Unterhalt+Verw.","Steuer±","Cashflow","Resthyp.","Immo-Verm.","Verm. Liegensch.","Verm. Aktien"],
+    tableRow:x=>[
+      {v:x.jahr, align:"left", bold:true},
+      {v:chf2(x.effektivMiete)},{v:chf2(x.zinsen)},{v:chf2(x.unterhalt+x.verwaltung)},
+      {v:signCHF(x.steuer), color:x.steuer<0?C.buy:C.ink},
+      {v:signCHF(x.cf), color:x.cf<0?C.warn:C.ink},
+      {v:chf2(x.restHyp)},{v:chf2(x.immo)},
+      {v:chf2(x.nwA), color:C.buy, bold:true},{v:chf2(x.nwB), color:C.rent, bold:true},
+    ],
+    tableFoot:"Cashflow nach Zinsen, Unterhalt, Verwaltung, Steuern und Amortisation. Beträge gerundet.",
+  };
+}
+
+function computeView(s){ return s.modus==="rendite" ? computeRendite(s) : computeEigen(s); }
+
+/* ============================ EINGABEFELDER ============================ */
 const SECTIONS = [
-  { title:"Objekt & Finanzierung", accent:C.buy, kicker:"20% EK · Hyp 1 (13%) · Hyp 2 (67%)", fields:[
+  { title:"Objekt & Finanzierung", accent:C.buy, kicker:"20% EK · Hyp 1 (13%) · Hyp 2 (67%)", modes:["eigen","rendite"], fields:[
     { key:"kaufpreis", label:"Kaufpreis", suffix:"CHF" },
     { key:"ekProz", label:"Eigenkapital", suffix:"%", hint:r=>`= ${chf(r.ek)}` },
     { key:"hyp1Anteil", label:"Hyp 1 – Anteil (amortisierend)", suffix:"%", hint:r=>`= ${chf(r.hyp1_0)}` },
@@ -302,14 +359,20 @@ const SECTIONS = [
     { key:"hyp2Rate", label:"Hyp 2 – Zinssatz", suffix:"%" },
     { key:"knkProz", label:"Kaufnebenkosten", suffix:"%", hint:r=>`Notar/Grundbuch/Handänderung · ${chf(r.knk)}` },
   ]},
-  { title:"Laufende Kosten & Wertentwicklung Eigentum", accent:C.buy, fields:[
+  { title:"Mieteinnahmen (Fremdvermietung)", accent:C.rent, modes:["rendite"], fields:[
+    { key:"mietEinnahmenMonat", label:"Soll-Mietzins (netto)", suffix:"CHF/Mt", hint:r=>`= ${chf((+state.mietEinnahmenMonat||0)*12)}/Jahr brutto` },
+    { key:"leerstandProz", label:"Leerstand & Mietausfall", suffix:"%", hint:()=>"Ertragsausfallrisiko" },
+    { key:"verwaltungProz", label:"Verwaltung (nicht umlegbar)", suffix:"% der Miete", hint:()=>"Bewirtschaftung, Inserate u.a." },
+    { key:"mietsteig", label:"Mietzinssteigerung", suffix:"% p.a." },
+  ]},
+  { title:"Laufende Kosten & Wertentwicklung", accent:C.buy, modes:["eigen","rendite"], fields:[
     { key:"unterhaltProz", label:"Unterhalt & Rückstellungen", suffix:"% p.a.", hint:()=>"Faustregel ~1% des Werts" },
-    { key:"nebenETMonat", label:"Nebenkosten Eigentum", suffix:"CHF/Mt", hint:()=>"Strom, Wasser, Versich. u.a." },
+    { key:"nebenETMonat", label:"Nebenkosten Eigentum", suffix:"CHF/Mt", hint:()=>"Strom, Wasser, Versich. u.a.", modes:["eigen"] },
     { key:"liegProz", label:"Liegenschaftssteuer", suffix:"% p.a.", hint:()=>"kantonal, oft 0" },
     { key:"wertProz", label:"Wertsteigerung Immobilie", suffix:"% p.a." },
-    { key:"verkaufProz", label:"Verkaufskosten am Ende", suffix:"%", hint:()=>"Makler/Grundstückgewinnsteuer (optional)" },
+    { key:"verkaufProz", label:"Verkaufskosten am Ende", suffix:"%", hint:()=>"Makler/Grundstückgewinnsteuer (opt.)" },
   ]},
-  { title:"Steuern", accent:C.buy, kicker:"Systemwechsel automatisch ab 2029", fields:[
+  { title:"Steuern", accent:C.buy, kicker:"Systemwechsel automatisch ab 2029", modes:["eigen"], fields:[
     { key:"grenzsteuer", label:"Grenzsteuersatz (Haushalt)", suffix:"%", hint:()=>"kantonal/kommunal, manuell" },
     { key:"emwProz", label:"Eigenmietwert", suffix:"% des Werts", hint:()=>"bis 2028 als Einkommen versteuert" },
     { key:"pauschaleProz", label:"Unterhaltspauschale (Abzug)", suffix:"% des EMW", hint:()=>"10% (neu) / 20% (älter)" },
@@ -318,303 +381,267 @@ const SECTIONS = [
       hint:"Vereinfachte Abbildung: degressiver Abzug über 10 Jahre ab Kauf." },
     { key:"ersterwerberCap", label:"Max. Abzug Jahr 1 (Ehepaar)", suffix:"CHF", hint:()=>"sinkt jährlich um 10 Prozentpunkte", showIf:s=>s.ersterwerber },
   ]},
-  { title:"Miete", accent:C.rent, fields:[
+  { title:"Steuern", accent:C.rent, kicker:"Mieteinnahmen steuerbar, Kosten abziehbar", modes:["rendite"], fields:[
+    { key:"grenzsteuer", label:"Grenzsteuersatz (Haushalt)", suffix:"%", hint:()=>"auf den Nettoertrag, manuell" },
+    { key:"startjahr", label:"Startjahr", suffix:"", hint:()=>"nur für die Zeitachse" },
+  ]},
+  { title:"Miete (Vergleich Eigennutzung)", accent:C.rent, modes:["eigen"], fields:[
     { key:"nettoMiete", label:"Nettomiete", suffix:"CHF/Mt" },
     { key:"nebenMiete", label:"Nebenkosten Miete", suffix:"CHF/Mt" },
     { key:"mietsteig", label:"Mietzinssteigerung", suffix:"% p.a." },
   ]},
-  { title:"Annahmen & Haushalt (2 Personen)", accent:C.ink, fields:[
+  { title:"Annahmen & Haushalt (2 Personen)", accent:C.ink, modes:["eigen"], fields:[
     { key:"rendite", label:"Anlagerendite (Opportunität)", suffix:"% p.a.", hint:()=>"Rendite auf nicht gebundenes Kapital" },
     { key:"horizont", label:"Betrachtungszeitraum", suffix:"Jahre" },
     { key:"eink1", label:"Bruttoeinkommen Person 1", suffix:"CHF/Jahr" },
     { key:"eink2", label:"Bruttoeinkommen Person 2", suffix:"CHF/Jahr" },
   ]},
+  { title:"Annahmen (Vergleichsanlage)", accent:C.ink, modes:["rendite"], fields:[
+    { key:"aktienRendite", label:"Aktiendepot-Rendite (erwartet)", suffix:"% p.a.", hint:()=>"langfr. Erwartung, z.B. 5–7%" },
+    { key:"horizont", label:"Betrachtungszeitraum", suffix:"Jahre" },
+  ]},
 ];
 
-// ---------- Inputs rendern ----------
 const inputsEl = document.getElementById("inputs");
-const dynHints = []; // {el, fn}
+const dynHints = [];
 function buildInputs(){
-  inputsEl.innerHTML = "";
-  dynHints.length = 0;
-  SECTIONS.forEach(sec=>{
-    const box = document.createElement("section"); box.className="box";
-    const head = document.createElement("div"); head.className="secHead";
-    head.innerHTML = `<span class="sq" style="background:${sec.accent}"></span><h3>${sec.title}</h3>`+
-      (sec.kicker?`<span class="ki">${sec.kicker}</span>`:"");
+  inputsEl.innerHTML=""; dynHints.length=0;
+  SECTIONS.filter(sec=>sec.modes.includes(state.modus)).forEach(sec=>{
+    const box=document.createElement("section"); box.className="box";
+    const head=document.createElement("div"); head.className="secHead";
+    head.innerHTML=`<span class="sq" style="background:${sec.accent}"></span><h3>${sec.title}</h3>`+(sec.kicker?`<span class="ki">${sec.kicker}</span>`:"");
     box.appendChild(head);
-    const grid = document.createElement("div"); grid.className="grid";
+    const grid=document.createElement("div"); grid.className="grid";
     sec.fields.forEach(f=>{
+      if(f.modes && !f.modes.includes(state.modus)) return;
       if(f.type==="toggle"){
         const lab=document.createElement("label"); lab.className="tog";
-        lab.innerHTML = `<input type="checkbox" ${state[f.key]?"checked":""}>`+
-          `<span><span class="tl">${f.label}</span>`+(f.hint?`<span class="hint">${f.hint}</span>`:"")+`</span>`;
+        lab.innerHTML=`<input type="checkbox" ${state[f.key]?"checked":""}><span><span class="tl">${f.label}</span>`+(f.hint?`<span class="hint">${f.hint}</span>`:"")+`</span>`;
         lab.querySelector("input").addEventListener("change",e=>{ state[f.key]=e.target.checked; buildInputs(); recompute(); });
-        grid.appendChild(lab);
-        return;
+        grid.appendChild(lab); return;
       }
       if(f.showIf && !f.showIf(state)) return;
-      const lab=document.createElement("label"); lab.className="fld";
-      const hintId = "h_"+f.key;
-      lab.innerHTML = `<span class="l">${f.label}</span>`+
-        `<span class="inwrap"><input type="number" step="any" value="${state[f.key]}">`+
-        (f.suffix?`<span class="suf">${f.suffix}</span>`:"")+`</span>`+
-        `<span class="hint" id="${hintId}"></span>`;
-      const inp = lab.querySelector("input");
-      inp.addEventListener("input", e=>{
-        const v = e.target.value;
-        state[f.key] = v===""?"":parseFloat(v.replace(",","."));
-        recompute();
-      });
+      const lab=document.createElement("label"); lab.className="fld"; const hintId="h_"+f.key;
+      lab.innerHTML=`<span class="l">${f.label}</span><span class="inwrap"><input type="number" step="any" value="${state[f.key]}">`+
+        (f.suffix?`<span class="suf">${f.suffix}</span>`:"")+`</span><span class="hint" id="${hintId}"></span>`;
+      lab.querySelector("input").addEventListener("input",e=>{ const v=e.target.value; state[f.key]=v===""?"":parseFloat(v.replace(",",".")); recompute(); });
       grid.appendChild(lab);
-      if(f.hint && typeof f.hint==="function"){ dynHints.push({ id:hintId, fn:f.hint }); }
+      if(typeof f.hint==="function") dynHints.push({id:hintId, fn:f.hint});
       else if(f.hint){ const h=lab.querySelector("#"+hintId); if(h) h.textContent=f.hint; }
     });
-    box.appendChild(grid);
-    inputsEl.appendChild(box);
+    box.appendChild(grid); inputsEl.appendChild(box);
   });
 }
 
-// ---------- Chart (SVG) ----------
-const svg = document.getElementById("chart");
-const tip = document.getElementById("tip");
-const PAD = { l:56, r:16, t:16, b:28 }, VW=720, VH=320;
-let chartMap = null;
-
-function drawChart(r){
-  const rows=r.rows, N=rows.length;
-  const plotW=VW-PAD.l-PAD.r, plotH=VH-PAD.t-PAD.b;
-  let lo=0, hi=0;
-  rows.forEach(x=>{ lo=Math.min(lo,x.nwKauf,x.nwMiete); hi=Math.max(hi,x.nwKauf,x.nwMiete); });
-  if(hi===lo) hi=lo+1;
-  const X = i => PAD.l + (N<=1?0:(i/(N-1))*plotW);
-  const Y = v => PAD.t + plotH - ((v-lo)/(hi-lo))*plotH;
-  chartMap = { X, Y, rows, N, lo, hi };
-
+/* ============================ CHART (SVG) ============================ */
+const svg=document.getElementById("chart"), tip=document.getElementById("tip");
+const PAD={l:56,r:16,t:16,b:28}, VW=720, VH=320; let chartMap=null;
+function drawChart(v){
+  const rows=v.rows, N=rows.length, plotW=VW-PAD.l-PAD.r, plotH=VH-PAD.t-PAD.b;
+  let lo=0,hi=0; rows.forEach(x=>{lo=Math.min(lo,x.nwA,x.nwB);hi=Math.max(hi,x.nwA,x.nwB);}); if(hi===lo) hi=lo+1;
+  const X=i=>PAD.l+(N<=1?0:(i/(N-1))*plotW), Y=val=>PAD.t+plotH-((val-lo)/(hi-lo))*plotH;
+  chartMap={X,Y,rows,N,legA:v.legA,legB:v.legB,colorA:v.colorA,colorB:v.colorB};
   let g="";
-  // horizontale Gridlinien + Y-Labels
   const ticks=4;
-  for(let i=0;i<=ticks;i++){
-    const val = lo + (hi-lo)*i/ticks;
-    const y = Y(val);
-    g += `<line x1="${PAD.l}" y1="${y}" x2="${VW-PAD.r}" y2="${y}" stroke="${C.line}" stroke-dasharray="2 4"/>`;
-    g += `<text x="${PAD.l-8}" y="${y+3.5}" text-anchor="end" font-size="10" fill="${C.sub}">${Math.round(val/1000).toLocaleString("de-CH")}k</text>`;
-  }
-  // X-Labels (max ~7)
-  const stepX = Math.max(1, Math.ceil(N/7));
-  for(let i=0;i<N;i+=stepX){
-    g += `<text x="${X(i)}" y="${VH-8}" text-anchor="middle" font-size="10" fill="${C.sub}">${rows[i].jahr}</text>`;
-  }
-  if((N-1)%stepX!==0){ g += `<text x="${X(N-1)}" y="${VH-8}" text-anchor="middle" font-size="10" fill="${C.sub}">${rows[N-1].jahr}</text>`; }
-
-  // Break-even Linie
-  if(r.breakEven){
-    const i = r.breakEven.t-1, x=X(i);
-    g += `<line x1="${x}" y1="${PAD.t}" x2="${x}" y2="${PAD.t+plotH}" stroke="${C.sub}" stroke-dasharray="3 3"/>`;
-    g += `<text x="${x}" y="${PAD.t-3}" text-anchor="middle" font-size="10" fill="${C.sub}">Break-even</text>`;
-  }
-  // Linien
-  const pathFor = key => rows.map((x,i)=>`${i===0?"M":"L"}${X(i).toFixed(1)},${Y(x[key]).toFixed(1)}`).join(" ");
-  g += `<path d="${pathFor("nwKauf")}" fill="none" stroke="${C.buy}" stroke-width="2.5"/>`;
-  g += `<path d="${pathFor("nwMiete")}" fill="none" stroke="${C.rent}" stroke-width="2.5"/>`;
-  // Hover-Elemente
-  g += `<line id="guide" x1="0" y1="${PAD.t}" x2="0" y2="${PAD.t+plotH}" stroke="${C.ink}" stroke-width="1" opacity="0"/>`;
-  g += `<circle id="dotB" r="4" fill="${C.buy}" opacity="0"/><circle id="dotR" r="4" fill="${C.rent}" opacity="0"/>`;
-  svg.innerHTML = g;
+  for(let i=0;i<=ticks;i++){ const val=lo+(hi-lo)*i/ticks, y=Y(val);
+    g+=`<line x1="${PAD.l}" y1="${y}" x2="${VW-PAD.r}" y2="${y}" stroke="${C.line}" stroke-dasharray="2 4"/>`;
+    g+=`<text x="${PAD.l-8}" y="${y+3.5}" text-anchor="end" font-size="10" fill="${C.sub}">${Math.round(val/1000).toLocaleString("de-CH")}k</text>`; }
+  const stepX=Math.max(1,Math.ceil(N/7));
+  for(let i=0;i<N;i+=stepX) g+=`<text x="${X(i)}" y="${VH-8}" text-anchor="middle" font-size="10" fill="${C.sub}">${rows[i].jahr}</text>`;
+  if((N-1)%stepX!==0) g+=`<text x="${X(N-1)}" y="${VH-8}" text-anchor="middle" font-size="10" fill="${C.sub}">${rows[N-1].jahr}</text>`;
+  if(v.breakEven){ const i=v.breakEven.t-1, x=X(i);
+    g+=`<line x1="${x}" y1="${PAD.t}" x2="${x}" y2="${PAD.t+plotH}" stroke="${C.sub}" stroke-dasharray="3 3"/>`;
+    g+=`<text x="${x}" y="${PAD.t-3}" text-anchor="middle" font-size="10" fill="${C.sub}">Break-even</text>`; }
+  const pathFor=key=>rows.map((x,i)=>`${i===0?"M":"L"}${X(i).toFixed(1)},${Y(x[key]).toFixed(1)}`).join(" ");
+  g+=`<path d="${pathFor("nwA")}" fill="none" stroke="${v.colorA}" stroke-width="2.5"/>`;
+  g+=`<path d="${pathFor("nwB")}" fill="none" stroke="${v.colorB}" stroke-width="2.5"/>`;
+  g+=`<line id="cGuide" x1="0" y1="${PAD.t}" x2="0" y2="${PAD.t+plotH}" stroke="${C.ink}" stroke-width="1" opacity="0"/>`;
+  g+=`<circle id="cDotA" r="4" fill="${v.colorA}" opacity="0"/><circle id="cDotB" r="4" fill="${v.colorB}" opacity="0"/>`;
+  svg.innerHTML=g;
 }
-
-function svgXtoIndex(clientX){
-  if(!chartMap) return 0;
-  const rect = svg.getBoundingClientRect();
-  const sx = (clientX-rect.left)*(VW/rect.width); // in viewBox coords
-  const { N } = chartMap;
-  const plotW=VW-PAD.l-PAD.r;
-  let frac=(sx-PAD.l)/plotW; frac=Math.max(0,Math.min(1,frac));
-  return Math.round(frac*(N-1));
-}
-function onMove(e){
-  if(!chartMap) return;
-  const cx = e.touches? e.touches[0].clientX : e.clientX;
-  const i = svgXtoIndex(cx);
-  const row = chartMap.rows[i];
-  const x=chartMap.X(i), yB=chartMap.Y(row.nwKauf), yR=chartMap.Y(row.nwMiete);
-  const guide=svg.querySelector("#guide"), dB=svg.querySelector("#dotB"), dR=svg.querySelector("#dotR");
+function svgXtoIndex(clientX){ if(!chartMap) return 0; const rect=svg.getBoundingClientRect(); const sx=(clientX-rect.left)*(VW/rect.width);
+  const plotW=VW-PAD.l-PAD.r; let frac=(sx-PAD.l)/plotW; frac=Math.max(0,Math.min(1,frac)); return Math.round(frac*(chartMap.N-1)); }
+function onMove(e){ if(!chartMap) return; const cx=e.touches?e.touches[0].clientX:e.clientX, i=svgXtoIndex(cx), row=chartMap.rows[i];
+  const x=chartMap.X(i), yA=chartMap.Y(row.nwA), yB=chartMap.Y(row.nwB);
+  const guide=svg.querySelector("#cGuide"), dA=svg.querySelector("#cDotA"), dB=svg.querySelector("#cDotB");
   guide.setAttribute("x1",x); guide.setAttribute("x2",x); guide.setAttribute("opacity","0.25");
+  dA.setAttribute("cx",x); dA.setAttribute("cy",yA); dA.setAttribute("opacity","1");
   dB.setAttribute("cx",x); dB.setAttribute("cy",yB); dB.setAttribute("opacity","1");
-  dR.setAttribute("cx",x); dR.setAttribute("cy",yR); dR.setAttribute("opacity","1");
-  const rect=svg.getBoundingClientRect();
-  const scale=rect.width/VW;
+  const rect=svg.getBoundingClientRect(), scale=rect.width/VW;
   tip.style.display="block";
-  tip.innerHTML = `<div class="ty">Jahr ${row.jahr}</div>`+
-    `<div class="tr"><span class="dot" style="background:${C.buy}"></span>Kaufen&nbsp;<b class="mono">${chf(row.nwKauf)}</b></div>`+
-    `<div class="tr"><span class="dot" style="background:${C.rent}"></span>Mieten&nbsp;<b class="mono">${chf(row.nwMiete)}</b></div>`;
-  let left = x*scale + 14;
-  if(left > rect.width-150) left = x*scale - 150;
-  tip.style.left = Math.max(4,left)+"px";
-  tip.style.top = (Math.min(yB,yR)*scale - 10)+"px";
+  tip.innerHTML=`<div class="ty">Jahr ${row.jahr}</div>`+
+    `<div class="tr"><span class="dot" style="background:${chartMap.colorA}"></span>${chartMap.legA}&nbsp;<b class="mono">${chf(row.nwA)}</b></div>`+
+    `<div class="tr"><span class="dot" style="background:${chartMap.colorB}"></span>${chartMap.legB}&nbsp;<b class="mono">${chf(row.nwB)}</b></div>`;
+  let left=x*scale+14; if(left>rect.width-160) left=x*scale-160;
+  tip.style.left=Math.max(4,left)+"px"; tip.style.top=(Math.min(yA,yB)*scale-10)+"px";
 }
-function onLeave(){
-  tip.style.display="none";
-  const guide=svg.querySelector("#guide"), dB=svg.querySelector("#dotB"), dR=svg.querySelector("#dotR");
-  if(guide) guide.setAttribute("opacity","0");
-  if(dB) dB.setAttribute("opacity","0");
-  if(dR) dR.setAttribute("opacity","0");
-}
-svg.addEventListener("mousemove",onMove);
-svg.addEventListener("mouseleave",onLeave);
-svg.addEventListener("touchmove",onMove,{passive:true});
-svg.addEventListener("touchend",onLeave);
+function onLeave(){ tip.style.display="none"; ["#cGuide","#cDotA","#cDotB"].forEach(id=>{const el=svg.querySelector(id); if(el) el.setAttribute("opacity","0");}); }
+svg.addEventListener("mousemove",onMove); svg.addEventListener("mouseleave",onLeave);
+svg.addEventListener("touchmove",onMove,{passive:true}); svg.addEventListener("touchend",onLeave);
 
-// ---------- Tabelle ----------
-function buildTable(r){
-  const head = ["Jahr","Zinsen","Tilgung","Unterhalt","Steuer±","Kosten Kauf","Kosten Miete","Resthyp.","Immo-Verm.","Verm. Kauf","Verm. Miete"];
-  let h = `<div class="tableScroll"><table class="mono"><thead><tr>`;
-  head.forEach((t,i)=> h+=`<th style="text-align:${i===0?'left':'right'}">${t}</th>`);
-  h += `</tr></thead><tbody>`;
-  r.rows.forEach(x=>{
-    h += `<tr style="background:${x.emwWeg?'#FFFDF5':'transparent'}">`+
-      `<td style="text-align:left;font-weight:600">${x.jahr}${x.emwWeg?' <span style="color:#C2410C">*</span>':''}</td>`+
-      `<td style="text-align:right">${chf2(x.zinsen)}</td>`+
-      `<td style="text-align:right">${chf2(x.amort)}</td>`+
-      `<td style="text-align:right">${chf2(x.unterhalt)}</td>`+
-      `<td style="text-align:right;color:${x.steuerEffekt<0?C.buy:C.ink}">${x.steuerEffekt<0?'−':'+'}${chf2(Math.abs(x.steuerEffekt))}</td>`+
-      `<td style="text-align:right">${chf2(x.outBuy)}</td>`+
-      `<td style="text-align:right">${chf2(x.outRent)}</td>`+
-      `<td style="text-align:right">${chf2(x.restHyp)}</td>`+
-      `<td style="text-align:right">${chf2(x.immoVermoegen)}</td>`+
-      `<td style="text-align:right;color:${C.buy};font-weight:600">${chf2(x.nwKauf)}</td>`+
-      `<td style="text-align:right;color:${C.rent};font-weight:600">${chf2(x.nwMiete)}</td>`+
-    `</tr>`;
+/* ============================ TABELLE ============================ */
+function buildTable(v){
+  let h=`<div class="tableScroll"><table class="mono"><thead><tr>`;
+  v.tableHead.forEach((t,i)=> h+=`<th style="text-align:${i===0?'left':'right'}">${t}</th>`);
+  h+=`</tr></thead><tbody>`;
+  v.rows.forEach(x=>{
+    const cells=v.tableRow(x); const bg=(v.modus==="eigen"&&x.emwWeg)?'#FFFDF5':'transparent';
+    h+=`<tr style="background:${bg}">`;
+    cells.forEach(c=> h+=`<td style="text-align:${c.align||'right'};${c.bold?'font-weight:600;':''}${c.color?'color:'+c.color+';':''}">${c.v}</td>`);
+    h+=`</tr>`;
   });
-  h += `</tbody></table><div style="font-size:11px;color:${C.sub};margin-top:8px">* Jahre ab 2029: ohne Eigenmietwert (Systemwechsel). Beträge gerundet.</div></div>`;
+  h+=`</tbody></table><div style="font-size:11px;color:${C.sub};margin-top:8px">${v.tableFoot}</div></div>`;
   return h;
 }
 
-// ---------- Render ----------
+/* ============================ METHODIK ============================ */
+function methodHTML(modus){
+  if(modus==="rendite") return `
+    <p style="margin-top:0"><strong>Fairer Vergleich.</strong> Beide Varianten starten mit identischem Kapital (Eigenkapital + Kaufnebenkosten). Bei der Liegenschaft fliesst es in Objekt und Gebühren, beim Aktiendepot wird es vollständig angelegt.</p>
+    <p><strong>Mietertrag.</strong> Soll-Mietzins minus Leerstand/Mietausfall ergibt den effektiven Ertrag. Davon ab gehen Zinsen, Unterhalt/Rückstellungen, nicht umlegbare Verwaltung und Steuern; abzüglich Amortisation ergibt sich der jährliche Cashflow.</p>
+    <p><strong>Steuern.</strong> Der Nettoertrag (Einnahmen − Zinsen − Unterhalt − Verwaltung) wird mit dem Grenzsteuersatz besteuert. Ein Verlust mindert die Steuer. Kein Eigenmietwert, kein Systemwechsel 2029.</p>
+    <p><strong>Vermögen am Ende.</strong> Liegenschaft = Verkehrswert (mit Wertsteigerung) − Restschuld − Verkaufskosten + reinvestierter Cashflow. Aktiendepot = Startkapital plus alle Beträge, die bei der Liegenschaft als Zuschuss nötig gewesen wären, je zur erwarteten Aktienrendite verzinst.</p>
+    <p><strong>Kennzahlen.</strong> Bruttorendite = Soll-Mietzins/Kaufpreis. Nettorendite = Ertrag nach Betriebskosten bezogen auf Kaufpreis inkl. Nebenkosten. EK-Rendite (Cash-on-Cash) = Cashflow vor Amortisation bezogen auf das eingesetzte Eigenkapital — zeigt den Hebeleffekt.</p>
+    <p style="margin-bottom:0"><strong>Hebel.</strong> Eine tiefe Objektrendite kann durch Fremdkapital auf eine hohe EK-Rendite gehebelt werden — funktioniert in beide Richtungen, das Risiko steigt mit.</p>`;
+  return `
+    <p style="margin-top:0"><strong>Fairer Vergleich.</strong> Beide Haushalte starten mit identischem Kapital (Eigenkapital + Kaufnebenkosten). Der Käufer bindet es in Immobilie und Gebühren, der Mieter legt es an. In jedem Jahr legt der günstiger wohnende Haushalt die Kostendifferenz zur Anlagerendite an.</p>
+    <p><strong>Kaufen – Nettovermögen</strong> = Immobilienwert (mit Wertsteigerung) − Restschuld beider Hypotheken − allfällige Verkaufskosten + angelegte Differenzen.</p>
+    <p><strong>Mieten – Nettovermögen</strong> = Startkapital + angelegte Differenzen, je zur Anlagerendite verzinst.</p>
+    <p><strong>Hypotheken.</strong> Hyp 1 (Default 13% des Preises) wird linear über die Tilgungsdauer amortisiert; die Zinslast sinkt. Hyp 2 (67%) bleibt stehen. Beide Zinssätze frei eintragbar.</p>
+    <p><strong>Steuern bis 2028.</strong> Eigenmietwert wird als Einkommen besteuert; Schuldzinsen und Unterhaltspauschale sind abziehbar. Steuereffekt = Grenzsteuersatz × (Eigenmietwert − Schuldzinsen − Unterhaltspauschale). Negativ = Ersparnis.</p>
+    <p><strong>Steuern ab 2029.</strong> Kein Eigenmietwert mehr, dafür entfallen Schuldzins- und Unterhaltsabzug für Selbstnutzer. Optional: befristeter, degressiver Ersterwerber-Schuldzinsabzug.</p>
+    <p style="margin-bottom:0"><strong>Tragbarkeit.</strong> Kalkulatorisch mit 5% auf die gesamte Hypothek, 1% Unterhalt und der Amortisation; tragbar gilt als ≤ 33% des Bruttoeinkommens beider Personen.</p>`;
+}
+
+/* ============================ RENDER ============================ */
 function recompute(){
-  const r = compute(state);
-  const last=r.last, kaufBesser = last.diffNW>=0;
-  const N = Math.round(+state.horizont||0);
+  const v=computeView(state), N=Math.round(+state.horizont||0);
 
-  document.getElementById("lede").textContent =
-    `Vergleicht das Nettovermögen nach ${N} Jahren. Beide Haushalte starten mit demselben Kapital (${chf(r.C0)}); wer günstiger wohnt, legt die jährliche Differenz zur erwarteten Rendite an.`;
+  document.getElementById("kickerTxt").textContent = v.modus==="rendite"
+    ? "Schweizer Renditeliegenschaft · gehebelt vs. Aktiendepot"
+    : "Schweizer Wohneigentum · 2-Hypotheken-Modell";
+  document.getElementById("titleTxt").innerHTML = v.modus==="rendite"
+    ? `Renditeliegenschaft <span style="color:var(--sub);font-weight:400">vs.</span> Aktiendepot`
+    : `Kaufen <span style="color:var(--sub);font-weight:400">vs.</span> Mieten`;
+  document.getElementById("lede").textContent = v.modus==="rendite"
+    ? `Vergleicht nach ${N} Jahren das Vermögen aus einer fremdvermieteten, gehebelten Liegenschaft mit demselben Kapital (${chf(v.C0)}) in einem Aktiendepot.`
+    : `Vergleicht das Nettovermögen nach ${N} Jahren. Beide Haushalte starten mit demselben Kapital (${chf(v.C0)}); wer günstiger wohnt, legt die jährliche Differenz zur erwarteten Rendite an.`;
 
-  document.getElementById("nwKauf").textContent = chf(last.nwKauf);
-  document.getElementById("nwKaufSub").textContent = `Immobilie ${chf(last.immoVermoegen)} + Depot ${chf(last.portB)}`;
-  document.getElementById("nwMiete").textContent = chf(last.nwMiete);
+  document.getElementById("cardDotA").style.background=v.colorA;
+  document.getElementById("lblA").style.color=v.colorA;
+  document.getElementById("lblAtxt").textContent=v.labelA;
+  document.getElementById("valA").textContent=chf(v.valA);
+  document.getElementById("subA").textContent=v.subA;
+  document.getElementById("cardDotB").style.background=v.colorB;
+  document.getElementById("lblB").style.color=v.colorB;
+  document.getElementById("lblBtxt").textContent=v.labelB;
+  document.getElementById("valB").textContent=chf(v.valB);
+  document.getElementById("subB").textContent=v.subB;
 
-  const verdict=document.getElementById("verdict");
-  verdict.style.background = kaufBesser?C.buy:C.rent;
-  document.getElementById("vTitle").textContent = kaufBesser?"Kaufen liegt vorne":"Mieten liegt vorne";
-  document.getElementById("vDiff").textContent = chf(Math.abs(last.diffNW));
-  document.getElementById("vBreak").textContent = r.breakEven?`Break-even im Jahr ${r.breakEven.jahr}`:"Kein Break-even im Horizont";
+  document.getElementById("verdict").style.background=v.betterA?v.colorA:v.colorB;
+  document.getElementById("vTitle").textContent=v.titleBetter;
+  document.getElementById("vDiff").textContent=chf(v.diff);
+  document.getElementById("vBreak").textContent=v.breakText;
 
-  const tColor = r.tragbarkeit<=0.33?C.ok : r.tragbarkeit<=0.40?"#C2410C":C.warn;
-  const tw=document.getElementById("tragWert");
-  tw.textContent = isFinite(r.tragbarkeit)?pct(r.tragbarkeit*100):"—"; tw.style.color=tColor;
-  document.getElementById("kalkKosten").textContent = chf(r.kalkKosten);
-  document.getElementById("brutto").textContent = chf(r.brutto);
+  // Strip
+  let sh="";
+  v.metrics.forEach((m,i)=>{
+    if(i>0) sh+=`<div class="vsep"></div>`;
+    sh+=`<div class="metric"><div class="t1">${m.t1}</div><div class="t2 mono" style="color:${m.color||C.ink}">${m.t2}</div>`+(m.t3?`<div class="t3">${m.t3}</div>`:"")+`</div>`;
+  });
+  sh+=`<div class="badges">`;
+  v.badges.forEach(b=> sh+=`<span class="badge ${b.ok?'ok':'no'}">${b.text}</span>`);
+  sh+=`</div>`;
+  document.getElementById("strip").innerHTML=sh;
 
-  const badges=document.getElementById("badges");
-  const b=(ok,txt)=>`<span class="badge ${ok?'ok':'no'}">${txt}</span>`;
-  badges.innerHTML =
-    b(r.ekOk, r.ekOk?"EK ≥ 20% ✓":"EK < 20% ✗")+
-    b(r.anteileOk, r.anteileOk?"Anteile = 100% ✓":`Anteile = ${r.sumAnteile.toFixed(0)}% ✗`)+
-    b(r.belehnung<=80, `Belehnung ${r.belehnung.toFixed(0)}%`);
+  document.getElementById("legA").textContent=v.legA;
+  document.getElementById("legB").textContent=v.legB;
 
-  // dyn. Hints
-  dynHints.forEach(d=>{ const el=document.getElementById(d.id); if(el) el.textContent=d.fn(r); });
+  dynHints.forEach(d=>{ const el=document.getElementById(d.id); if(el) el.textContent=d.fn(v); });
 
-  // System-Hinweis
-  const lastYear = Math.round(+state.startjahr||0)+N-1;
-  document.getElementById("systemNote").style.display = lastYear>=2029 ? "block" : "none";
+  // Notes
+  const lastYear=Math.round(+state.startjahr||0)+N-1;
+  document.getElementById("noteEigen").style.display=(v.modus==="eigen"&&lastYear>=2029)?"block":"none";
+  document.getElementById("noteRendite").style.display=(v.modus==="rendite")?"block":"none";
 
-  drawChart(r);
+  drawChart(v);
 
-  // Tabelle (nur wenn offen)
   const tblArea=document.getElementById("tblArea");
-  if(tblArea.style.display!=="none") tblArea.innerHTML = buildTable(r);
-  recompute._last = r;
+  if(tblArea.style.display!=="none") tblArea.innerHTML=buildTable(v);
+  const mArea=document.getElementById("mArea");
+  if(mArea.style.display!=="none") mArea.innerHTML=methodHTML(v.modus);
+
+  recompute._last=v;
   updateHash();
 }
 
-// ---------- Toggles & Buttons ----------
+/* ============================ MODUS-UMSCHALTER ============================ */
+document.getElementById("segCtl").addEventListener("click", e=>{
+  const b=e.target.closest("button"); if(!b) return;
+  const m=b.dataset.m; if(m===state.modus) return;
+  state.modus=m;
+  [...document.querySelectorAll("#segCtl button")].forEach(x=>x.classList.toggle("active", x.dataset.m===m));
+  buildInputs(); recompute();
+});
+
+/* ============================ BUTTONS ============================ */
 document.getElementById("tblBtn").addEventListener("click", function(){
-  const a=document.getElementById("tblArea");
-  const open = a.style.display==="none";
-  a.style.display = open?"block":"none";
-  this.textContent = (open?"▾":"▸")+" Jahr-für-Jahr-Detail "+(open?"ausblenden":"anzeigen");
-  if(open) a.innerHTML = buildTable(compute(state));
+  const a=document.getElementById("tblArea"); const open=a.style.display==="none";
+  a.style.display=open?"block":"none";
+  this.textContent=(open?"▾":"▸")+" Jahr-für-Jahr-Detail "+(open?"ausblenden":"anzeigen");
+  if(open) a.innerHTML=buildTable(computeView(state));
 });
 document.getElementById("mBtn").addEventListener("click", function(){
-  const a=document.getElementById("mArea");
-  const open = a.style.display==="none";
-  a.style.display = open?"block":"none";
-  this.textContent = (open?"▾":"▸")+" Wie wird gerechnet? (Methodik & Annahmen)";
+  const a=document.getElementById("mArea"); const open=a.style.display==="none";
+  a.style.display=open?"block":"none";
+  this.textContent=(open?"▾":"▸")+" Wie wird gerechnet? (Methodik & Annahmen)";
+  if(open) a.innerHTML=methodHTML(state.modus);
 });
 document.getElementById("printBtn").addEventListener("click", ()=>window.print());
 document.getElementById("resetBtn").addEventListener("click", ()=>{
-  state = Object.assign({}, DEFAULTS);
-  dynHints.length=0; buildInputs(); recompute();
+  const m=state.modus; state=Object.assign({},DEFAULTS); state.modus=m;
+  buildInputs(); recompute();
   try{ history.replaceState(null,"",location.pathname+location.search); }catch(e){}
 });
 
-// ---------- Teilen-Link ----------
-// Nur Werte, die vom Default abweichen, landen im URL-Hash → kurze Links.
+/* ============================ TEILEN-LINK ============================ */
+function isDef(x){ return x!==undefined && x!==null; }
 function encodeState(){
   const parts=[];
   for(const k in DEFAULTS){
-    const dv=DEFAULTS[k], v=state[k];
-    const cur=(typeof dv==="boolean")?(v?1:0):v;
-    const def=(typeof dv==="boolean")?(dv?1:0):dv;
+    const dv=DEFAULTS[k], val=state[k];
+    if(k==="modus"){ if(val!==dv) parts.push("modus="+val); continue; }
+    const cur=(typeof dv==="boolean")?(val?1:0):val, def=(typeof dv==="boolean")?(dv?1:0):dv;
     if(String(cur)!==String(def) && cur!=="" && isDef(cur)) parts.push(k+"="+encodeURIComponent(cur));
   }
   return parts.join("&");
 }
-function isDef(x){ return x!==undefined && x!==null; }
-function buildShareURL(){
-  const q=encodeState();
-  const base=location.href.split("#")[0];
-  return q ? base+"#"+q : base;
-}
+function buildShareURL(){ const q=encodeState(), base=location.href.split("#")[0]; return q?base+"#"+q:base; }
 function applyHash(){
-  const h=(location.hash||"").replace(/^#/,"");
-  if(!h) return;
-  h.split("&").forEach(pair=>{
-    const i=pair.indexOf("="); if(i<0) return;
-    const k=decodeURIComponent(pair.slice(0,i));
-    if(!(k in DEFAULTS)) return;
+  const h=(location.hash||"").replace(/^#/,""); if(!h) return;
+  h.split("&").forEach(pair=>{ const i=pair.indexOf("="); if(i<0) return;
+    const k=decodeURIComponent(pair.slice(0,i)); if(!(k in DEFAULTS)) return;
     const raw=decodeURIComponent(pair.slice(i+1));
-    if(typeof DEFAULTS[k]==="boolean") state[k]=(raw==="1"||raw==="true");
+    if(k==="modus"){ state.modus=(raw==="rendite")?"rendite":"eigen"; }
+    else if(typeof DEFAULTS[k]==="boolean") state[k]=(raw==="1"||raw==="true");
     else { const n=parseFloat(raw); if(isFinite(n)) state[k]=n; }
   });
 }
-function updateHash(){
-  try{
-    const q=encodeState();
-    history.replaceState(null,"", q ? "#"+q : location.pathname+location.search);
-  }catch(e){ /* z.B. in eingebetteter Vorschau gesperrt — egal */ }
-}
+function updateHash(){ try{ const q=encodeState(); history.replaceState(null,"", q?"#"+q:location.pathname+location.search); }catch(e){} }
 async function copyShareLink(){
-  const url=buildShareURL();
-  const btn=document.getElementById("shareBtn");
-  const done=ok=>{ btn.textContent= ok?"Link kopiert ✓":"Link unten — manuell kopieren";
-    setTimeout(()=>btn.textContent="Teilen-Link kopieren", 2200); };
-  try{
-    await navigator.clipboard.writeText(url); done(true); return;
-  }catch(e){}
-  try{
-    const ta=document.createElement("textarea"); ta.value=url;
-    ta.style.position="fixed"; ta.style.opacity="0"; document.body.appendChild(ta);
-    ta.select(); const ok=document.execCommand("copy"); document.body.removeChild(ta);
-    if(ok){ done(true); return; }
-  }catch(e){}
+  const url=buildShareURL(), btn=document.getElementById("shareBtn");
+  const done=ok=>{ btn.textContent=ok?"Link kopiert ✓":"Link unten — manuell kopieren"; setTimeout(()=>btn.textContent="Teilen-Link kopieren",2200); };
+  try{ await navigator.clipboard.writeText(url); done(true); return; }catch(e){}
+  try{ const ta=document.createElement("textarea"); ta.value=url; ta.style.position="fixed"; ta.style.opacity="0";
+    document.body.appendChild(ta); ta.select(); const ok=document.execCommand("copy"); document.body.removeChild(ta);
+    if(ok){ done(true); return; } }catch(e){}
   window.prompt("Link kopieren (Strg/Cmd+C):", url); done(false);
 }
 document.getElementById("shareBtn").addEventListener("click", copyShareLink);
 
-// ---------- Init ----------
+/* ============================ INIT ============================ */
 applyHash();
+[...document.querySelectorAll("#segCtl button")].forEach(x=>x.classList.toggle("active", x.dataset.m===state.modus));
 buildInputs();
 recompute();
 window.addEventListener("resize", ()=>{ if(recompute._last) drawChart(recompute._last); });
