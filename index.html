@@ -315,7 +315,7 @@ function computeRendite(s){
     modus:"rendite", rows, last, breakEven, C0, ek, hyp1_0, hyp2_0, knk, amortJ,
     labelA:"Endvermögen Liegenschaft", labelB:"Endvermögen Aktiendepot", legA:"Liegenschaft", legB:"Aktiendepot",
     colorA:C.buy, colorB:C.rent, valA:last.nwA, valB:last.nwB,
-    subA:`Immobilie ${chf(last.immo)} + reinvest. Cashflow ${chf(last.portProp)}`,
+    subA:`Immobilie ${chf(last.immo)} + Cashflow-Depot ${chf(last.portProp)} @ ${pct(+s.aktienRendite||0)}`,
     subB:`${chf(C0)} Startkapital zu ${pct(+s.aktienRendite||0)} p.a.`,
     betterA:last.diffNW>=0, diff:Math.abs(last.diffNW),
     titleBetter: last.diffNW>=0?"Liegenschaft liegt vorne":"Aktiendepot liegt vorne",
@@ -332,16 +332,16 @@ function computeRendite(s){
       {ok:cfOk, text:cfOk?"Cashflow positiv ✓":"Cashflow negativ – Zuschuss"},
     ],
     showNote:"rendite",
-    tableHead:["Jahr","Mietertrag","Zinsen","Unterhalt+Verw.","Steuer±","Cashflow","Resthyp.","Immo-Verm.","Verm. Liegensch.","Verm. Aktien"],
+    tableHead:["Jahr","Mietertrag","Zinsen","Unterhalt+Verw.","Steuer±","Cashflow","Resthyp.","Immo-Verm.","Cashflow-Depot","Verm. Liegensch.","Verm. Aktien"],
     tableRow:x=>[
       {v:x.jahr, align:"left", bold:true},
       {v:chf2(x.effektivMiete)},{v:chf2(x.zinsen)},{v:chf2(x.unterhalt+x.verwaltung)},
       {v:signCHF(x.steuer), color:x.steuer<0?C.buy:C.ink},
       {v:signCHF(x.cf), color:x.cf<0?C.warn:C.ink},
-      {v:chf2(x.restHyp)},{v:chf2(x.immo)},
+      {v:chf2(x.restHyp)},{v:chf2(x.immo)},{v:chf2(x.portProp), color:C.buy},
       {v:chf2(x.nwA), color:C.buy, bold:true},{v:chf2(x.nwB), color:C.rent, bold:true},
     ],
-    tableFoot:"Cashflow nach Zinsen, Unterhalt, Verwaltung, Steuern und Amortisation. Beträge gerundet.",
+    tableFoot:"Cashflow nach Zinsen, Unterhalt, Verwaltung, Steuern und Amortisation. Ein positiver Cashflow wird im Cashflow-Depot zur Aktiendepot-Rendite reinvestiert; ein negativer Cashflow wird beim Vergleichsdepot als Einlage berücksichtigt. Beträge gerundet.",
   };
 }
 
@@ -397,7 +397,7 @@ const SECTIONS = [
     { key:"eink2", label:"Bruttoeinkommen Person 2", suffix:"CHF/Jahr" },
   ]},
   { title:"Annahmen (Vergleichsanlage)", accent:C.ink, modes:["rendite"], fields:[
-    { key:"aktienRendite", label:"Aktiendepot-Rendite (erwartet)", suffix:"% p.a.", hint:()=>"langfr. Erwartung, z.B. 5–7%" },
+    { key:"aktienRendite", label:"Aktiendepot-Rendite (erwartet)", suffix:"% p.a.", hint:()=>"gilt auch für reinvestierten Cashflow" },
     { key:"horizont", label:"Betrachtungszeitraum", suffix:"Jahre" },
   ]},
 ];
@@ -500,7 +500,7 @@ function methodHTML(modus){
     <p style="margin-top:0"><strong>Fairer Vergleich.</strong> Beide Varianten starten mit identischem Kapital (Eigenkapital + Kaufnebenkosten). Bei der Liegenschaft fliesst es in Objekt und Gebühren, beim Aktiendepot wird es vollständig angelegt.</p>
     <p><strong>Mietertrag.</strong> Soll-Mietzins minus Leerstand/Mietausfall ergibt den effektiven Ertrag. Davon ab gehen Zinsen, Unterhalt/Rückstellungen, nicht umlegbare Verwaltung und Steuern; abzüglich Amortisation ergibt sich der jährliche Cashflow.</p>
     <p><strong>Steuern.</strong> Der Nettoertrag (Einnahmen − Zinsen − Unterhalt − Verwaltung) wird mit dem Grenzsteuersatz besteuert. Ein Verlust mindert die Steuer. Kein Eigenmietwert, kein Systemwechsel 2029.</p>
-    <p><strong>Vermögen am Ende.</strong> Liegenschaft = Verkehrswert (mit Wertsteigerung) − Restschuld − Verkaufskosten + reinvestierter Cashflow. Aktiendepot = Startkapital plus alle Beträge, die bei der Liegenschaft als Zuschuss nötig gewesen wären, je zur erwarteten Aktienrendite verzinst.</p>
+    <p><strong>Vermögen am Ende.</strong> Liegenschaft = Verkehrswert (mit Wertsteigerung) − Restschuld − Verkaufskosten + Cashflow-Depot. Ein positiver Jahres-Cashflow wird laufend ins Cashflow-Depot investiert — zur gleichen erwarteten Rendite wie das Vergleichs-Aktiendepot. In Jahren mit negativem Cashflow (Zuschuss) wird derselbe Betrag stattdessen dem Vergleichsdepot gutgeschrieben. Aktiendepot = Startkapital plus diese Zuschüsse, je zur erwarteten Aktienrendite verzinst.</p>
     <p><strong>Kennzahlen.</strong> Bruttorendite = Soll-Mietzins/Kaufpreis. Nettorendite = Ertrag nach Betriebskosten bezogen auf Kaufpreis inkl. Nebenkosten. EK-Rendite (Cash-on-Cash) = Cashflow vor Amortisation bezogen auf das eingesetzte Eigenkapital — zeigt den Hebeleffekt.</p>
     <p style="margin-bottom:0"><strong>Hebel.</strong> Eine tiefe Objektrendite kann durch Fremdkapital auf eine hohe EK-Rendite gehebelt werden — funktioniert in beide Richtungen, das Risiko steigt mit.</p>`;
   return `
